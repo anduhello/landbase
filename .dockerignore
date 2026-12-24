@@ -1,0 +1,11 @@
+.env*
+.git
+node_modules
+.next
+data
+.venv
+*.db*
+test-results
+docs
+parser
+*.tsbuildinfo

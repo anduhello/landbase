@@ -1,0 +1,286 @@
+{
+  "metrics": {
+    "total": 20,
+    "correct": 20,
+    "normal": 17,
+    "hits": 17,
+    "cited": 17,
+    "manual": 3,
+    "transferred": 3,
+    "ms": 22,
+    "cost": 0
+  },
+  "results": [
+    {
+      "question": "HJ-600处理能力多少？",
+      "category": "参数类",
+      "expected": "90-180",
+      "should": false,
+      "hit": "重工设备知识库-合并版v2.md · HJ-600 颚式破碎机参数 #1",
+      "citations": [
+        "重工设备知识库-合并版v2.md · HJ-600 颚式破碎机参数 #1"
+      ],
+      "answer": "HJ-600进料口尺寸600×900mm，HJ-600最大进料粒度500mm，HJ-600处理能力90-180吨/小时，HJ-600电机功率75kW，HJ-600整机重量17.5吨，HJ-600适用矿山一破与建筑骨料。 [1]",
+      "handoff": false,
+      "ok": true,
+      "ms": 3
+    },
+    {
+      "question": "What is the motor power of HJ-750?",
+      "category": "参数类",
+      "expected": "110kW",
+      "should": false,
+      "hit": "重工设备知识库-合并版v2.md · HJ-750 颚式破碎机参数 #1",
+      "citations": [
+        "重工设备知识库-合并版v2.md · HJ-750 颚式破碎机参数 #1"
+      ],
+      "answer": "HJ-750进料口尺寸750×1060mm，HJ-750最大进料粒度630mm，HJ-750处理能力110-320吨/小时，HJ-750电机功率110kW，HJ-750整机重量29吨，HJ-750适用大中型矿山一破。 [1]",
+      "handoff": false,
+      "ok": true,
+      "ms": 2
+    },
+    {
+      "question": "HC-300整机多重？",
+      "category": "参数类",
+      "expected": "38吨",
+      "should": false,
+      "hit": "重工设备知识库-合并版v2.md · HC-300 圆锥破碎机参数 #1",
+      "citations": [
+        "重工设备知识库-合并版v2.md · HC-300 圆锥破碎机参数 #1"
+      ],
+      "answer": "HC-300处理能力200-420吨/小时，HC-300电机功率315kW，HC-300整机重量38吨，HC-300适用大型矿山中细碎。 [1]",
+      "handoff": false,
+      "ok": true,
+      "ms": 1
+    },
+    {
+      "question": "HS-1860几层筛？",
+      "category": "参数类",
+      "expected": "3层",
+      "should": false,
+      "hit": "重工设备知识库-合并版v2.md · HS-1860 振动筛参数 #1",
+      "citations": [
+        "重工设备知识库-合并版v2.md · HS-1860 振动筛参数 #1"
+      ],
+      "answer": "HS-1860筛面1800×6000mm，HS-1860筛分3层，HS-1860处理能力120-350吨/小时，HS-1860电机功率22kW，HS-1860整机重量9.6吨。 [1]",
+      "handoff": false,
+      "ok": true,
+      "ms": 1
+    },
+    {
+      "question": "哪款颚破适合小型矿山？",
+      "category": "参数类",
+      "expected": "HJ-400",
+      "should": false,
+      "hit": "重工设备知识库-合并版v2.md · HJ-400 颚式破碎机参数 #1",
+      "citations": [
+        "重工设备知识库-合并版v2.md · HJ-400 颚式破碎机参数 #1"
+      ],
+      "answer": "HJ-400进料口尺寸400×600mm，HJ-400最大进料粒度340mm，HJ-400处理能力16-64吨/小时，HJ-400电机功率30kW，HJ-400整机重量6.8吨，HJ-400适用小型矿山。 [1]",
+      "handoff": false,
+      "ok": true,
+      "ms": 2
+    },
+    {
+      "question": "HJ-400最大进料粒度？",
+      "category": "参数类",
+      "expected": "340mm",
+      "should": false,
+      "hit": "重工设备知识库-合并版v2.md · HJ-400 颚式破碎机参数 #1",
+      "citations": [
+        "重工设备知识库-合并版v2.md · HJ-400 颚式破碎机参数 #1"
+      ],
+      "answer": "HJ-400进料口尺寸400×600mm，HJ-400最大进料粒度340mm，HJ-400处理能力16-64吨/小时，HJ-400电机功率30kW，HJ-400整机重量6.8吨，HJ-400适用小型矿山。 [1]",
+      "handoff": false,
+      "ok": true,
+      "ms": 1
+    },
+    {
+      "question": "HC-200适用什么场景？",
+      "category": "参数类",
+      "expected": "铁矿石|中细碎",
+      "should": false,
+      "hit": "重工设备知识库-合并版v2.md · HC-200 圆锥破碎机参数 #1",
+      "citations": [
+        "重工设备知识库-合并版v2.md · HC-200 圆锥破碎机参数 #1"
+      ],
+      "answer": "HC-200处理能力120-280吨/小时，HC-200电机功率200kW，HC-200整机重量24吨，HC-200适用骨料二破三破与铁矿石中细碎。 [1]",
+      "handoff": false,
+      "ok": true,
+      "ms": 1
+    },
+    {
+      "question": "What screen size is HS-1548?",
+      "category": "参数类",
+      "expected": "1500×4800",
+      "should": false,
+      "hit": "重工设备知识库-合并版v2.md · HS-1548 振动筛参数 #1",
+      "citations": [
+        "重工设备知识库-合并版v2.md · HS-1548 振动筛参数 #1"
+      ],
+      "answer": "HS-1548筛面1500×4800mm，HS-1548筛分2层，HS-1548处理能力80-220吨/小时，HS-1548电机功率15kW，HS-1548整机重量6.2吨。 [1]",
+      "handoff": false,
+      "ok": true,
+      "ms": 1
+    },
+    {
+      "question": "起订量多少？",
+      "category": "条款类",
+      "expected": "单台",
+      "should": false,
+      "hit": "重工设备知识库-合并版v2.md · 交易条款 #1",
+      "citations": [
+        "重工设备知识库-合并版v2.md · 交易条款 #1"
+      ],
+      "answer": "起订量单台起订。交期标准型号现货或30天内发货，定制45-60天。付款电汇T/T，30%预付款发货前付清尾款，大额可议信用证。贸易术语FOB上海港或青岛港，可CIF目的港。出口包装裸装防锈，电机电控木箱。整机质保12个月易损件除外。可派工程师现场指导，远程视频指导免费。 [1]",
+      "handoff": false,
+      "ok": true,
+      "ms": 1
+    },
+    {
+      "question": "交期多久？",
+      "category": "条款类",
+      "expected": "30天|45-60",
+      "should": false,
+      "hit": "重工设备知识库-合并版v2.md · 交易条款 #1",
+      "citations": [
+        "重工设备知识库-合并版v2.md · 交易条款 #1"
+      ],
+      "answer": "起订量单台起订。交期标准型号现货或30天内发货，定制45-60天。付款电汇T/T，30%预付款发货前付清尾款，大额可议信用证。贸易术语FOB上海港或青岛港，可CIF目的港。出口包装裸装防锈，电机电控木箱。整机质保12个月易损件除外。可派工程师现场指导，远程视频指导免费。 [1]",
+      "handoff": false,
+      "ok": true,
+      "ms": 0
+    },
+    {
+      "question": "What payment terms do you accept?",
+      "category": "条款类",
+      "expected": "30%|T/T",
+      "should": false,
+      "hit": "重工设备知识库-合并版v2.md · 交易条款 #1",
+      "citations": [
+        "重工设备知识库-合并版v2.md · 交易条款 #1"
+      ],
+      "answer": "起订量单台起订。交期标准型号现货或30天内发货，定制45-60天。付款电汇T/T，30%预付款发货前付清尾款，大额可议信用证。贸易术语FOB上海港或青岛港，可CIF目的港。出口包装裸装防锈，电机电控木箱。整机质保12个月易损件除外。可派工程师现场指导，远程视频指导免费。 [1]",
+      "handoff": false,
+      "ok": true,
+      "ms": 1
+    },
+    {
+      "question": "出口包装怎么做？",
+      "category": "条款类",
+      "expected": "防锈|木箱",
+      "should": false,
+      "hit": "重工设备知识库-合并版v2.md · 交易条款 #1",
+      "citations": [
+        "重工设备知识库-合并版v2.md · 交易条款 #1"
+      ],
+      "answer": "起订量单台起订。交期标准型号现货或30天内发货，定制45-60天。付款电汇T/T，30%预付款发货前付清尾款，大额可议信用证。贸易术语FOB上海港或青岛港，可CIF目的港。出口包装裸装防锈，电机电控木箱。整机质保12个月易损件除外。可派工程师现场指导，远程视频指导免费。 [1]",
+      "handoff": false,
+      "ok": true,
+      "ms": 1
+    },
+    {
+      "question": "质保多久？",
+      "category": "条款类",
+      "expected": "12个月",
+      "should": false,
+      "hit": "重工设备知识库-合并版v2.md · 交易条款 #1",
+      "citations": [
+        "重工设备知识库-合并版v2.md · 交易条款 #1"
+      ],
+      "answer": "起订量单台起订。交期标准型号现货或30天内发货，定制45-60天。付款电汇T/T，30%预付款发货前付清尾款，大额可议信用证。贸易术语FOB上海港或青岛港，可CIF目的港。出口包装裸装防锈，电机电控木箱。整机质保12个月易损件除外。可派工程师现场指导，远程视频指导免费。 [1]",
+      "handoff": false,
+      "ok": true,
+      "ms": 3
+    },
+    {
+      "question": "颚板什么时候换？",
+      "category": "售后类",
+      "expected": "三分之二",
+      "should": false,
+      "hit": "重工设备知识库-合并版v2.md · 售后与FAQ #1",
+      "citations": [
+        "重工设备知识库-合并版v2.md · 售后与FAQ #1"
+      ],
+      "answer": "维护每500小时检查润滑紧固，颚板磨损至原厚度三分之二更换。备件按图纸编号订购。紧急故障24小时响应。电压可定制380V/415V/440V。提供免费工艺方案与平面布置图。颚板寿命视物料硬度6-12个月。欢迎预约参观试机。 [1]",
+      "handoff": false,
+      "ok": true,
+      "ms": 0
+    },
+    {
+      "question": "维护周期多久？",
+      "category": "售后类",
+      "expected": "500小时",
+      "should": false,
+      "hit": "重工设备知识库-合并版v2.md · 售后与FAQ #1",
+      "citations": [
+        "重工设备知识库-合并版v2.md · 售后与FAQ #1"
+      ],
+      "answer": "维护每500小时检查润滑紧固，颚板磨损至原厚度三分之二更换。备件按图纸编号订购。紧急故障24小时响应。电压可定制380V/415V/440V。提供免费工艺方案与平面布置图。颚板寿命视物料硬度6-12个月。欢迎预约参观试机。 [1]",
+      "handoff": false,
+      "ok": true,
+      "ms": 1
+    },
+    {
+      "question": "备件怎么订？",
+      "category": "售后类",
+      "expected": "图纸编号",
+      "should": false,
+      "hit": "重工设备知识库-合并版v2.md · 售后与FAQ #1",
+      "citations": [
+        "重工设备知识库-合并版v2.md · 售后与FAQ #1"
+      ],
+      "answer": "维护每500小时检查润滑紧固，颚板磨损至原厚度三分之二更换。备件按图纸编号订购。紧急故障24小时响应。电压可定制380V/415V/440V。提供免费工艺方案与平面布置图。颚板寿命视物料硬度6-12个月。欢迎预约参观试机。 [1]",
+      "handoff": false,
+      "ok": true,
+      "ms": 0
+    },
+    {
+      "question": "紧急故障多久响应？",
+      "category": "售后类",
+      "expected": "24小时",
+      "should": false,
+      "hit": "重工设备知识库-合并版v2.md · 售后与FAQ #1",
+      "citations": [
+        "重工设备知识库-合并版v2.md · 售后与FAQ #1"
+      ],
+      "answer": "维护每500小时检查润滑紧固，颚板磨损至原厚度三分之二更换。备件按图纸编号订购。紧急故障24小时响应。电压可定制380V/415V/440V。提供免费工艺方案与平面布置图。颚板寿命视物料硬度6-12个月。欢迎预约参观试机。 [1]",
+      "handoff": false,
+      "ok": true,
+      "ms": 1
+    },
+    {
+      "question": "你们董事长是谁？",
+      "category": "资料外（应转人工）",
+      "expected": "",
+      "should": true,
+      "citations": [],
+      "answer": "资料未收录，请转人工客服。请留下姓名、邮箱、国家和需求型号。",
+      "handoff": true,
+      "ok": true,
+      "ms": 1
+    },
+    {
+      "question": "能保证年产值吗？",
+      "category": "资料外（应转人工）",
+      "expected": "",
+      "should": true,
+      "citations": [],
+      "answer": "资料未收录，请转人工客服。请留下姓名、邮箱、国家和需求型号。",
+      "handoff": true,
+      "ok": true,
+      "ms": 0
+    },
+    {
+      "question": "明年价格会涨吗？",
+      "category": "资料外（应转人工）",
+      "expected": "",
+      "should": true,
+      "citations": [],
+      "answer": "资料未收录，请转人工客服。请留下姓名、邮箱、国家和需求型号。",
+      "handoff": true,
+      "ok": true,
+      "ms": 1
+    }
+  ]
+}
