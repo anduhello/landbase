@@ -7,7 +7,9 @@ import { chunk } from "./rag/chunk";
 import { embed } from "./rag/embed";
 import { retrieve } from "./rag/retrieve";
 import { initial } from "./workflow/nodes";
-import { order } from "./workflow/engine";
+import { capture, delivery, usage } from "./delivery";
+import { summarize } from "./eval";
+import { order, execute } from "./workflow/engine";
 import { parseSet, evaluate } from "./eval";
 import { allowed, seal } from "./llm/adapter";
 const fixture = (name: string) =>
@@ -154,13 +156,12 @@ async function report(a: Row, set: string) {
     "select * from eval_cases where set_id=? order by rowid",
     set,
   );
-  const config = {
-    kb: one("select * from knowledge_bases where id=?", a.kb_id),
-    version: a.version,
-    model: a.model_id,
-    prompt: a.prompt_template,
-  };
+  const config = capture(a);
   const r = await evaluate(a, cases);
+  check(
+    config.signature === capture(getApp(a.user_id, a.id)).signature,
+    "评测中配置已更改，结果未归档，请重新运行",
+  );
   run(
     "insert into eval_runs values(?,?,?,?,?,?,?)",
     nanoid(),
@@ -231,17 +232,34 @@ export async function action(uid: string, b: Row) {
       logs: byApp(
         "select * from usage_logs where app_id=? order by rowid desc limit 100",
       ),
-      summary: byApp(
-        'select count(*) n,sum(tokens_in+tokens_out) tokens,sum(cost_est) cost,sum(status="failed") failures from usage_logs where app_id=?'.replace(
-          '"failed"',
-          "'failed'",
-        ),
-      )[0],
+      summary: a ? usage(a.id) : null,
+      totals: byApp(
+        "select date(created_at/1000,'unixepoch','localtime') day,model,count(*) n,sum(tokens_in+tokens_out) tokens,sum(status='failed') failures,sum(cost_est) cost from usage_logs where app_id=? group by day,model order by day desc",
+      ),
+      progress: a
+        ? {
+            blocks: one(
+              "select count(*) n from chunks where kb_id=? and enabled=1",
+              a.kb_id,
+            ).n,
+            ran: !!one(
+              "select 1 from workflow_runs where app_id=? and status='ok' limit 1",
+              a.id,
+            ),
+            current:
+              JSON.parse(
+                one(
+                  "select config from eval_runs where app_id=? order by rowid desc",
+                  a.id,
+                )?.config || "{}",
+              ).signature === capture(a).signature,
+          }
+        : null,
       inquiries: byApp(
         "select * from inquiries where app_id=? order by rowid desc limit 100",
       ),
       releases: byApp(
-        "select id,version,created_at from releases where app_id=? order by version desc",
+        "select id,version,created_at,report_token from releases where app_id=? order by version desc",
       ),
     };
   }
@@ -252,7 +270,26 @@ export async function action(uid: string, b: Row) {
   if (op === "create") {
     check(!kb || k);
     const key = kb || base(uid, name + "资料");
-    return { app: create(uid, name, key, b.brief), kb: key };
+    const survey = {
+      scene: b.brief || "",
+      sources: b.sources || "",
+      examples: b.examples || "",
+      rule: b.rule || "",
+    };
+    const application = create(
+      uid,
+      name,
+      key,
+      [
+        survey.scene,
+        survey.rule,
+        survey.examples && "典型问题：" + survey.examples,
+      ]
+        .filter(Boolean)
+        .join("\n"),
+    );
+    run("update apps set survey=? where id=?", j(survey), application);
+    return { app: application, kb: key };
   }
   if (op === "provider") {
     allowed(b.url);
@@ -277,6 +314,7 @@ export async function action(uid: string, b: Row) {
       "deleteBase",
       "deleteDoc",
       "toggle",
+      "editBlock",
       "search",
     ].includes(op)
   ) {
@@ -289,11 +327,30 @@ export async function action(uid: string, b: Row) {
     if (op === "deleteBase") run("delete from knowledge_bases where id=?", kb);
     if (op === "deleteDoc")
       run("delete from documents where id=? and kb_id=?", id, kb);
+    if (op === "editBlock") {
+      check(
+        typeof b.content === "string" &&
+          b.content.trim() &&
+          b.content.length <= 2048,
+        "请填写 1 至 2048 字",
+      );
+      check(one("select id from chunks where id=? and kb_id=?", id, kb));
+      const [vector] = await embed([b.content]);
+      check(
+        run(
+          "update chunks set content=?,embedding=? where id=? and kb_id=?",
+          b.content,
+          j(vector),
+          id,
+          kb,
+        ).changes,
+      );
+    }
     if (op === "toggle")
       run("update chunks set enabled=1-enabled where id=? and kb_id=?", id, kb);
     if (op === "search") {
       check(typeof b.q === "string" && b.q.length <= 500, "问题最长 500 字");
-      return { hits: await retrieve(kb, b.q) };
+      return { hits: await retrieve(kb, b.q, undefined, 50) };
     }
     if (op === "saveBase") {
       const docs = rows(
@@ -325,6 +382,31 @@ export async function action(uid: string, b: Row) {
     return {};
   }
   const a = getApp(uid, app);
+  if (op === "preview") {
+    check(
+      typeof b.q === "string" && b.q.trim() && b.q.length <= 500,
+      "输入问题后试跑",
+    );
+    order(b.graph);
+    return execute({ ...a, graph: b.graph, version: 0 }, b.q);
+  }
+  if (op === "review") {
+    const r = one("select * from eval_runs where id=? and app_id=?", id, app);
+    check(r && [true, false, null].includes(b.verdict));
+    const data: Row[] = JSON.parse(r.results),
+      item = data.find((x) => x.id === b.caseId);
+    check(item && JSON.parse(r.metrics).k, "历史报告请重新跑批后标注");
+    item.automatic ??= item.ok;
+    item.review = b.verdict;
+    item.ok = b.verdict ?? item.automatic;
+    run(
+      "update eval_runs set results=?,metrics=? where id=?",
+      j(data),
+      j(summarize(data)),
+      id,
+    );
+    return {};
+  }
   if (op === "save") {
     check(
       k && b.prompt.includes("{question}") && b.prompt.includes("{context}"),
@@ -341,11 +423,12 @@ export async function action(uid: string, b: Row) {
           ),
       );
     run(
-      "update apps set kb_id=?,prompt_template=?,model_id=?,fallback=? where id=?",
+      "update apps set kb_id=?,prompt_template=?,model_id=?,fallback=?,policies=? where id=?",
       kb,
       b.prompt,
       b.model,
-      b.fallback,
+      b.fallback || null,
+      j({ grounded: !!b.grounded, cite: !!b.cite, transfer: !!b.transfer }),
       app,
     );
   } else if (op === "graph") {
@@ -364,18 +447,21 @@ export async function action(uid: string, b: Row) {
       a.kb_id,
     );
     check(frozen.length, "知识库为空");
+    const report = delivery(a);
     tx(() => {
       run(
         "update apps set published_version=published_version+1 where id=?",
         app,
       );
       run(
-        "insert into releases values(?,?,?,?,?)",
+        "insert into releases values(?,?,?,?,?,?,?)",
         nanoid(32),
         app,
         j({ ...a, frozen }),
         a.published_version + 1,
         Date.now(),
+        j(report),
+        nanoid(32),
       );
     });
   } else if (op === "revoke")

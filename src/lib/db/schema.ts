@@ -58,6 +58,8 @@ export const apps = table("apps", {
   fallback: text(),
   published_version: num(),
   brief: text(),
+  survey: text(),
+  policies: text(),
 });
 const app = () => str().references(() => apps.id, { onDelete: "cascade" });
 export const conversations = table("conversations", {
@@ -139,6 +141,8 @@ export const releases = table("releases", {
   id: id(),
   app_id: app(),
   snapshot: str(),
+  delivery: text(),
+  report_token: text().unique(),
   version: num(),
   created_at: time(),
 });

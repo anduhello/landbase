@@ -16,6 +16,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { Chat } from "./Chat";
+import { Journey, Block, Ranking, Totals, Policy } from "./Implementation";
 import Flow from "./Flow";
 import Evals from "./Evals";
 type R = Record<string, any>;
@@ -73,6 +74,7 @@ export default function Studio({
     [reg, register] = useState(false),
     [hits, show] = useState<R[]>(),
     [menu, expand] = useState(false);
+  const [lastQuery, remember] = useState("");
   const a = s?.a,
     k = s?.k,
     app = a?.id,
@@ -121,6 +123,7 @@ export default function Studio({
         return;
       }
       if (b.op === "search") {
+        remember(b.q);
         show(d.hits);
         return;
       }
@@ -290,6 +293,7 @@ export default function Studio({
         {(page !== 6 || !app) && <h1>{names[page]}</h1>}
         {page === 0 && (
           <>
+            <Journey s={s} go={go} />
             <section>
               <div className="row">
                 <h2>我的应用</h2>
@@ -347,10 +351,34 @@ export default function Studio({
                 </select>
               </label>
               <label>
-                业务范围、目标客户与转人工要求
+                业务场景与目标客户
                 <textarea
                   name="brief"
-                  defaultValue="面向海外采购商，解答产品规格、交易条款和售后问题。询价时收集姓名、邮箱、国家与型号，交给销售跟进。"
+                  defaultValue="面向海外采购商，解答产品规格、交易条款和售后问题。"
+                />
+              </label>
+              <label>
+                资料来源
+                <input
+                  name="sources"
+                  required
+                  defaultValue="产品目录、交易条款、售后手册"
+                />
+              </label>
+              <label>
+                典型问题
+                <input
+                  name="examples"
+                  required
+                  defaultValue="设备的处理能力是多少？交期多久？"
+                />
+              </label>
+              <label>
+                转人工规则
+                <input
+                  name="rule"
+                  required
+                  defaultValue="资料不足时收集姓名、邮箱、国家和型号，交给销售跟进。"
                 />
               </label>
               <button className="blue" disabled={busy}>
@@ -390,7 +418,9 @@ export default function Studio({
                   </div>
                   <form
                     onSubmit={(e) => {
-                      if (confirm("重建会重新启用所有分块，继续？"))
+                      if (
+                        confirm("重建会覆盖手动编辑并重新启用所有分块，继续？")
+                      )
                         form("saveBase")(e);
                       else e.preventDefault();
                     }}
@@ -478,15 +508,7 @@ export default function Studio({
                       {s.blocks
                         .filter((c: R) => c.doc_id === d.id)
                         .map((c: R) => (
-                          <article key={c.id}>
-                            <small>{c.source_label}</small>
-                            <p>{c.content}</p>
-                            <button
-                              onClick={() => act({ op: "toggle", id: c.id })}
-                            >
-                              {c.enabled ? "禁用" : "启用"}
-                            </button>
-                          </article>
+                          <Block key={c.id} c={c} act={act} />
                         ))}
                     </details>
                   ))}
@@ -502,17 +524,7 @@ export default function Studio({
                     />
                     <button className="blue">检索</button>
                   </form>
-                  {hits?.map((h) => (
-                    <article key={h.id}>
-                      <b>{h.source_label}</b>
-                      <p>{h.content}</p>
-                      <small>
-                        向量 {h.vector.toFixed(4)}　全文 {h.lexical.toFixed(5)}
-                        　综合 {h.score.toFixed(4)}　
-                        {h.eligible ? "候选" : "过滤"}
-                      </small>
-                    </article>
-                  ))}
+                  {hits && <Ranking hits={hits} q={lastQuery} act={act} />}
                   {hits && !hits.length && <p>没有可检索的分块</p>}
                 </section>
               </>
@@ -553,6 +565,7 @@ export default function Studio({
                   提示词
                   <textarea name="prompt" defaultValue={a.prompt_template} />
                 </label>
+                <Policy a={a} />
                 <button className="blue">保存设置</button>
               </form>
             </section>
@@ -598,6 +611,7 @@ export default function Studio({
           </section>
         )}
         {a && page === 6 && <Evals s={s} act={act} busy={busy} />}
+        {a && page === 7 && <Totals s={s} />}
         {a && page === 7 && (
           <section>
             <h2>
@@ -636,12 +650,20 @@ export default function Studio({
             <button className="blue" onClick={() => act({ op: "publish" })}>
               发布新版本
             </button>
+            <p>
+              报告链接单独授权，包含场景说明、转人工规则和累计费用。撤销版本会同时撤销报告。旧版本需重新发布才会生成报告。
+            </p>
             {s.releases.map((x: R) => (
               <div className="item" key={x.id}>
                 <b>v{x.version}</b>
                 <a href={"/share/" + x.id} target="_blank">
                   打开分享页 ↗
                 </a>
+                {x.report_token && (
+                  <a href={"/report/" + x.report_token} target="_blank">
+                    交付报告 ↗
+                  </a>
+                )}
                 <button
                   onClick={() =>
                     navigator.clipboard.writeText(

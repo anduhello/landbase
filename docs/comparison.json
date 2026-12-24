@@ -1,0 +1,677 @@
+[
+  {
+    "version": "v1",
+    "blocks": 10,
+    "metrics": {
+      "total": 20,
+      "correct": 20,
+      "normal": 17,
+      "hits": 17,
+      "k": 3,
+      "reviewed": 0,
+      "cited": 17,
+      "manual": 3,
+      "transferred": 3,
+      "ms": 13,
+      "cost": 0
+    },
+    "ranking": [
+      {
+        "source_label": "v1.md · HJ-600 颚式破碎机 #1",
+        "before": 1,
+        "rank": 1,
+        "reason": "匹配型号 +2 · 命中 3 个词项",
+        "vector": 0.5358258812338202,
+        "lexical": 1.627034220505666,
+        "score": 2.9250000000000003
+      },
+      {
+        "source_label": "v1.md · FAQ #1",
+        "before": 2,
+        "rank": 2,
+        "reason": "匹配型号 +2 · 命中 1 个词项",
+        "vector": 0.23649188492020107,
+        "lexical": 1.1031472347004574,
+        "score": 2.4431145810512116
+      },
+      {
+        "source_label": "v1.md · HS-1548 振动筛 #1",
+        "before": 3,
+        "rank": 3,
+        "reason": "型号不符",
+        "vector": 0.11664236870396086,
+        "lexical": 0.0000021492048809989687,
+        "score": 0.3229595139069786
+      },
+      {
+        "source_label": "v1.md · HC-300 圆锥破碎机 #1",
+        "before": 4,
+        "rank": 4,
+        "reason": "型号不符",
+        "vector": 0.09128709291752769,
+        "lexical": 0.000002336207896670405,
+        "score": 0.301665546767227
+      },
+      {
+        "source_label": "v1.md · HS-1860 振动筛 #1",
+        "before": 5,
+        "rank": 5,
+        "reason": "型号不符",
+        "vector": 0.0902893898143269,
+        "lexical": 0.0000021287571796046376,
+        "score": 0.3008276188284463
+      },
+      {
+        "source_label": "v1.md · HC-200 圆锥破碎机 #1",
+        "before": 6,
+        "rank": 6,
+        "reason": "型号不符",
+        "vector": 0.08703882797784893,
+        "lexical": 0.0000022057030194603674,
+        "score": 0.2980977273794439
+      },
+      {
+        "source_label": "v1.md · HJ-400 颚式破碎机 #1",
+        "before": 7,
+        "rank": 7,
+        "reason": "型号不符",
+        "vector": 0.08111071056538127,
+        "lexical": 0.000002076085088834668,
+        "score": 0.29311912593314854
+      },
+      {
+        "source_label": "v1.md · HJ-750 颚式破碎机 #1",
+        "before": 8,
+        "rank": 8,
+        "reason": "型号不符",
+        "vector": 0.07715167498104596,
+        "lexical": 0.0000020633218347621162,
+        "score": 0.289794226695977
+      },
+      {
+        "source_label": "v1.md · 交易条款（演示数据） #1",
+        "before": 9,
+        "rank": 9,
+        "reason": "型号不符",
+        "vector": 0.054772255750516606,
+        "lexical": 0,
+        "score": 0.12099911267999566
+      },
+      {
+        "source_label": "v1.md · 售后 #1",
+        "before": 10,
+        "rank": 10,
+        "reason": "型号不符",
+        "vector": 0.03077287274483318,
+        "lexical": 0,
+        "score": 0.02584382953523688
+      }
+    ],
+    "results": [
+      {
+        "question": "HJ-600处理能力多少？",
+        "expected": "90-180",
+        "should": false,
+        "hit": "v1.md · HJ-600 颚式破碎机 #1",
+        "relevant": true,
+        "answer": "HJ-600 颚式破碎机\n- 进料口尺寸：600×900mm\n- 最大进料粒度：500mm\n- 处理能力：90-180吨/小时\n- 电机功率：75kW\n- 整机重量：17.5吨\n- 外形尺寸：2792×2168×2250mm\n- 适用场景：矿山一破、建筑骨料、冶金、化工原料破碎 [1]",
+        "citations": [
+          "v1.md · HJ-600 颚式破碎机 #1"
+        ],
+        "ok": true
+      },
+      {
+        "question": "What is the motor power of HJ-750?",
+        "expected": "110kW",
+        "should": false,
+        "hit": "v1.md · HJ-750 颚式破碎机 #1",
+        "relevant": true,
+        "answer": "HJ-750 颚式破碎机\n- 进料口尺寸：750×1060mm\n- 最大进料粒度：630mm\n- 处理能力：110-320吨/小时\n- 电机功率：110kW\n- 整机重量：29吨\n- 适用场景：大中型矿山、砂石骨料生产线一破 [1]",
+        "citations": [
+          "v1.md · HJ-750 颚式破碎机 #1"
+        ],
+        "ok": true
+      },
+      {
+        "question": "HC-300整机多重？",
+        "expected": "38吨",
+        "should": false,
+        "hit": "v1.md · HC-300 圆锥破碎机 #1",
+        "relevant": true,
+        "answer": "HC-300 圆锥破碎机\n- 处理能力：200-420吨/小时\n- 电机功率：315kW\n- 整机重量：38吨\n- 适用场景：大型矿山与骨料线中细碎 [1]",
+        "citations": [
+          "v1.md · HC-300 圆锥破碎机 #1"
+        ],
+        "ok": true
+      },
+      {
+        "question": "HS-1860几层筛？",
+        "expected": "3层",
+        "should": false,
+        "hit": "v1.md · HS-1860 振动筛 #1",
+        "relevant": true,
+        "answer": "HS-1860 振动筛\n- 筛面尺寸：1800×6000mm\n- 筛分层数：3层\n- 处理能力：120-350吨/小时\n- 电机功率：22kW\n- 整机重量：9.6吨\n- 适用场景：骨料分级、煤炭与矿石筛分 [1]",
+        "citations": [
+          "v1.md · HS-1860 振动筛 #1"
+        ],
+        "ok": true
+      },
+      {
+        "question": "哪款颚破适合小型矿山？",
+        "expected": "HJ-400",
+        "should": false,
+        "hit": "v1.md · HJ-400 颚式破碎机 #1",
+        "relevant": true,
+        "answer": "HJ-400 颚式破碎机\n- 进料口尺寸：400×600mm\n- 最大进料粒度：340mm\n- 处理能力：16-64吨/小时\n- 电机功率：30kW\n- 整机重量：6.8吨\n- 适用场景：小型矿山、实验室、移动破碎站配套 [1]",
+        "citations": [
+          "v1.md · HJ-400 颚式破碎机 #1"
+        ],
+        "ok": true
+      },
+      {
+        "question": "HJ-400最大进料粒度？",
+        "expected": "340mm",
+        "should": false,
+        "hit": "v1.md · HJ-400 颚式破碎机 #1",
+        "relevant": true,
+        "answer": "HJ-400 颚式破碎机\n- 进料口尺寸：400×600mm\n- 最大进料粒度：340mm\n- 处理能力：16-64吨/小时\n- 电机功率：30kW\n- 整机重量：6.8吨\n- 适用场景：小型矿山、实验室、移动破碎站配套 [1]",
+        "citations": [
+          "v1.md · HJ-400 颚式破碎机 #1"
+        ],
+        "ok": true
+      },
+      {
+        "question": "HC-200适用什么场景？",
+        "expected": "铁矿石|中细碎",
+        "should": false,
+        "hit": "v1.md · HC-200 圆锥破碎机 #1",
+        "relevant": true,
+        "answer": "HC-200 圆锥破碎机\n- 破碎腔型：标准型\n- 处理能力：120-280吨/小时\n- 电机功率：200kW\n- 整机重量：24吨\n- 适用场景：骨料生产线二破/三破、铁矿石中细碎 [1]",
+        "citations": [
+          "v1.md · HC-200 圆锥破碎机 #1"
+        ],
+        "ok": true
+      },
+      {
+        "question": "What screen size is HS-1548?",
+        "expected": "1500×4800",
+        "should": false,
+        "hit": "v1.md · HS-1548 振动筛 #1",
+        "relevant": true,
+        "answer": "HS-1548 振动筛\n- 筛面尺寸：1500×4800mm\n- 筛分层数：2层\n- 处理能力：80-220吨/小时\n- 电机功率：15kW\n- 整机重量：6.2吨\n- 适用场景：中小型骨料线分级筛分 [1]",
+        "citations": [
+          "v1.md · HS-1548 振动筛 #1"
+        ],
+        "ok": true
+      },
+      {
+        "question": "起订量多少？",
+        "expected": "单台",
+        "should": false,
+        "hit": "v1.md · 交易条款（演示数据） #1",
+        "relevant": true,
+        "answer": "交易条款（演示数据）\n- 起订量：单台起订，整线项目按方案报价\n- 交期：标准型号现货或30天内发货；定制配置45-60天\n- 付款方式：电汇T/T，30%预付款，发货前付清尾款；大额订单可议信用证L/C\n- 贸易术语：FOB上海港或青岛港，也可CIF目的港\n- 出口包装：裸装加防锈处理，电机与电控柜木箱包装；集装箱或散货船运输\n- 质保：整机质保12个月，易损件除外\n- 安装调试：可派工程师现场指导，客户承担差旅；提供远程视频指导免费\n- 备件：颚板、衬板、筛网等易损件常备库存，随整机可配一年备件包 [1]",
+        "citations": [
+          "v1.md · 交易条款（演示数据） #1"
+        ],
+        "ok": true
+      },
+      {
+        "question": "交期多久？",
+        "expected": "30天|45-60",
+        "should": false,
+        "hit": "v1.md · 交易条款（演示数据） #1",
+        "relevant": true,
+        "answer": "交易条款（演示数据）\n- 起订量：单台起订，整线项目按方案报价\n- 交期：标准型号现货或30天内发货；定制配置45-60天\n- 付款方式：电汇T/T，30%预付款，发货前付清尾款；大额订单可议信用证L/C\n- 贸易术语：FOB上海港或青岛港，也可CIF目的港\n- 出口包装：裸装加防锈处理，电机与电控柜木箱包装；集装箱或散货船运输\n- 质保：整机质保12个月，易损件除外\n- 安装调试：可派工程师现场指导，客户承担差旅；提供远程视频指导免费\n- 备件：颚板、衬板、筛网等易损件常备库存，随整机可配一年备件包 [1]",
+        "citations": [
+          "v1.md · 交易条款（演示数据） #1"
+        ],
+        "ok": true
+      },
+      {
+        "question": "What payment terms do you accept?",
+        "expected": "30%|T/T",
+        "should": false,
+        "hit": "v1.md · 交易条款（演示数据） #1",
+        "relevant": true,
+        "answer": "交易条款（演示数据）\n- 起订量：单台起订，整线项目按方案报价\n- 交期：标准型号现货或30天内发货；定制配置45-60天\n- 付款方式：电汇T/T，30%预付款，发货前付清尾款；大额订单可议信用证L/C\n- 贸易术语：FOB上海港或青岛港，也可CIF目的港\n- 出口包装：裸装加防锈处理，电机与电控柜木箱包装；集装箱或散货船运输\n- 质保：整机质保12个月，易损件除外\n- 安装调试：可派工程师现场指导，客户承担差旅；提供远程视频指导免费\n- 备件：颚板、衬板、筛网等易损件常备库存，随整机可配一年备件包 [1]",
+        "citations": [
+          "v1.md · 交易条款（演示数据） #1"
+        ],
+        "ok": true
+      },
+      {
+        "question": "出口包装怎么做？",
+        "expected": "防锈|木箱",
+        "should": false,
+        "hit": "v1.md · 交易条款（演示数据） #1",
+        "relevant": true,
+        "answer": "交易条款（演示数据）\n- 起订量：单台起订，整线项目按方案报价\n- 交期：标准型号现货或30天内发货；定制配置45-60天\n- 付款方式：电汇T/T，30%预付款，发货前付清尾款；大额订单可议信用证L/C\n- 贸易术语：FOB上海港或青岛港，也可CIF目的港\n- 出口包装：裸装加防锈处理，电机与电控柜木箱包装；集装箱或散货船运输\n- 质保：整机质保12个月，易损件除外\n- 安装调试：可派工程师现场指导，客户承担差旅；提供远程视频指导免费\n- 备件：颚板、衬板、筛网等易损件常备库存，随整机可配一年备件包 [1]",
+        "citations": [
+          "v1.md · 交易条款（演示数据） #1"
+        ],
+        "ok": true
+      },
+      {
+        "question": "质保多久？",
+        "expected": "12个月",
+        "should": false,
+        "hit": "v1.md · 交易条款（演示数据） #1",
+        "relevant": true,
+        "answer": "交易条款（演示数据）\n- 起订量：单台起订，整线项目按方案报价\n- 交期：标准型号现货或30天内发货；定制配置45-60天\n- 付款方式：电汇T/T，30%预付款，发货前付清尾款；大额订单可议信用证L/C\n- 贸易术语：FOB上海港或青岛港，也可CIF目的港\n- 出口包装：裸装加防锈处理，电机与电控柜木箱包装；集装箱或散货船运输\n- 质保：整机质保12个月，易损件除外\n- 安装调试：可派工程师现场指导，客户承担差旅；提供远程视频指导免费\n- 备件：颚板、衬板、筛网等易损件常备库存，随整机可配一年备件包 [1]",
+        "citations": [
+          "v1.md · 交易条款（演示数据） #1"
+        ],
+        "ok": true
+      },
+      {
+        "question": "颚板什么时候换？",
+        "expected": "三分之二",
+        "should": false,
+        "hit": "v1.md · 售后 #1",
+        "relevant": true,
+        "answer": "售后\n- 维护周期：每运行500小时检查润滑与紧固件；颚板磨损至原厚度三分之二时更换\n- 备件供应：提供备件清单与图纸编号，按编号订购\n- 技术支持：工作日中文与英文邮件支持，紧急故障24小时内响应 [1]",
+        "citations": [
+          "v1.md · 售后 #1"
+        ],
+        "ok": true
+      },
+      {
+        "question": "维护周期多久？",
+        "expected": "500小时",
+        "should": false,
+        "hit": "v1.md · 售后 #1",
+        "relevant": true,
+        "answer": "售后\n- 维护周期：每运行500小时检查润滑与紧固件；颚板磨损至原厚度三分之二时更换\n- 备件供应：提供备件清单与图纸编号，按编号订购\n- 技术支持：工作日中文与英文邮件支持，紧急故障24小时内响应 [1]",
+        "citations": [
+          "v1.md · 售后 #1"
+        ],
+        "ok": true
+      },
+      {
+        "question": "备件怎么订？",
+        "expected": "图纸编号",
+        "should": false,
+        "hit": "v1.md · 售后 #1",
+        "relevant": true,
+        "answer": "售后\n- 维护周期：每运行500小时检查润滑与紧固件；颚板磨损至原厚度三分之二时更换\n- 备件供应：提供备件清单与图纸编号，按编号订购\n- 技术支持：工作日中文与英文邮件支持，紧急故障24小时内响应 [1]",
+        "citations": [
+          "v1.md · 售后 #1"
+        ],
+        "ok": true
+      },
+      {
+        "question": "紧急故障多久响应？",
+        "expected": "24小时",
+        "should": false,
+        "hit": "v1.md · 售后 #1",
+        "relevant": true,
+        "answer": "售后\n- 维护周期：每运行500小时检查润滑与紧固件；颚板磨损至原厚度三分之二时更换\n- 备件供应：提供备件清单与图纸编号，按编号订购\n- 技术支持：工作日中文与英文邮件支持，紧急故障24小时内响应 [1]",
+        "citations": [
+          "v1.md · 售后 #1"
+        ],
+        "ok": true
+      },
+      {
+        "question": "你们董事长是谁？",
+        "expected": "",
+        "should": true,
+        "relevant": false,
+        "answer": "资料未收录，请转人工客服。请留下姓名、邮箱、国家和需求型号。",
+        "citations": [],
+        "ok": true
+      },
+      {
+        "question": "能保证年产值吗？",
+        "expected": "",
+        "should": true,
+        "relevant": false,
+        "answer": "资料未收录，请转人工客服。请留下姓名、邮箱、国家和需求型号。",
+        "citations": [],
+        "ok": true
+      },
+      {
+        "question": "明年价格会涨吗？",
+        "expected": "",
+        "should": true,
+        "relevant": false,
+        "answer": "资料未收录，请转人工客服。请留下姓名、邮箱、国家和需求型号。",
+        "citations": [],
+        "ok": true
+      }
+    ]
+  },
+  {
+    "version": "v2",
+    "blocks": 9,
+    "metrics": {
+      "total": 20,
+      "correct": 20,
+      "normal": 17,
+      "hits": 17,
+      "k": 3,
+      "reviewed": 0,
+      "cited": 17,
+      "manual": 3,
+      "transferred": 3,
+      "ms": 18,
+      "cost": 0
+    },
+    "ranking": [
+      {
+        "source_label": "v2.md · HJ-600 颚式破碎机参数 #1",
+        "before": 1,
+        "rank": 1,
+        "reason": "匹配型号 +2 · 命中 3 个词项",
+        "vector": 0.8479043093365023,
+        "lexical": 3.2789124543640056,
+        "score": 2.9250000000000003
+      },
+      {
+        "source_label": "v2.md · HC-300 圆锥破碎机参数 #1",
+        "before": 3,
+        "rank": 2,
+        "reason": "型号不符",
+        "vector": 0.044484736939544495,
+        "lexical": 0.0000021816586222027207,
+        "score": 0.2486091177304606
+      },
+      {
+        "source_label": "v2.md · HC-200 圆锥破碎机参数 #1",
+        "before": 4,
+        "rank": 3,
+        "reason": "型号不符",
+        "vector": 0.044136741475237475,
+        "lexical": 0.0000021361058601134218,
+        "score": 0.24842442601215953
+      },
+      {
+        "source_label": "v2.md · HS-1860 振动筛参数 #1",
+        "before": 5,
+        "rank": 4,
+        "reason": "型号不符",
+        "vector": 0.03908317935314764,
+        "lexical": 0.000002050478389970307,
+        "score": 0.24574239165336575
+      },
+      {
+        "source_label": "v2.md · HS-1548 振动筛参数 #1",
+        "before": 6,
+        "rank": 5,
+        "reason": "型号不符",
+        "vector": 0.039003822561925784,
+        "lexical": 0.000002057350933090578,
+        "score": 0.24570027592007077
+      },
+      {
+        "source_label": "v2.md · HJ-400 颚式破碎机参数 #1",
+        "before": 7,
+        "rank": 6,
+        "reason": "型号不符",
+        "vector": 0.03404697182675531,
+        "lexical": 0.000001946445349201378,
+        "score": 0.24306956632687585
+      },
+      {
+        "source_label": "v2.md · HJ-750 颚式破碎机参数 #1",
+        "before": 8,
+        "rank": 7,
+        "reason": "型号不符",
+        "vector": 0.03270932806789758,
+        "lexical": 0.0000019101037264694586,
+        "score": 0.2423596489054386
+      },
+      {
+        "source_label": "v2.md · 交易条款 #1",
+        "before": 2,
+        "rank": 8,
+        "reason": "型号不符",
+        "vector": 0.050251890762960605,
+        "lexical": 0,
+        "score": 0.026669696797540228
+      },
+      {
+        "source_label": "v2.md · 售后与FAQ #1",
+        "before": 9,
+        "rank": 9,
+        "reason": "型号不符",
+        "vector": 0,
+        "lexical": 0,
+        "score": 0
+      }
+    ],
+    "results": [
+      {
+        "question": "HJ-600处理能力多少？",
+        "expected": "90-180",
+        "should": false,
+        "hit": "v2.md · HJ-600 颚式破碎机参数 #1",
+        "relevant": true,
+        "answer": "HJ-600 颚式破碎机参数\nHJ-600进料口尺寸600×900mm，HJ-600最大进料粒度500mm，HJ-600处理能力90-180吨/小时，HJ-600电机功率75kW，HJ-600整机重量17.5吨，HJ-600适用矿山一破与建筑骨料。 [1]",
+        "citations": [
+          "v2.md · HJ-600 颚式破碎机参数 #1"
+        ],
+        "ok": true
+      },
+      {
+        "question": "What is the motor power of HJ-750?",
+        "expected": "110kW",
+        "should": false,
+        "hit": "v2.md · HJ-750 颚式破碎机参数 #1",
+        "relevant": true,
+        "answer": "HJ-750 颚式破碎机参数\nHJ-750进料口尺寸750×1060mm，HJ-750最大进料粒度630mm，HJ-750处理能力110-320吨/小时，HJ-750电机功率110kW，HJ-750整机重量29吨，HJ-750适用大中型矿山一破。 [1]",
+        "citations": [
+          "v2.md · HJ-750 颚式破碎机参数 #1"
+        ],
+        "ok": true
+      },
+      {
+        "question": "HC-300整机多重？",
+        "expected": "38吨",
+        "should": false,
+        "hit": "v2.md · HC-300 圆锥破碎机参数 #1",
+        "relevant": true,
+        "answer": "HC-300 圆锥破碎机参数\nHC-300处理能力200-420吨/小时，HC-300电机功率315kW，HC-300整机重量38吨，HC-300适用大型矿山中细碎。 [1]",
+        "citations": [
+          "v2.md · HC-300 圆锥破碎机参数 #1"
+        ],
+        "ok": true
+      },
+      {
+        "question": "HS-1860几层筛？",
+        "expected": "3层",
+        "should": false,
+        "hit": "v2.md · HS-1860 振动筛参数 #1",
+        "relevant": true,
+        "answer": "HS-1860 振动筛参数\nHS-1860筛面1800×6000mm，HS-1860筛分3层，HS-1860处理能力120-350吨/小时，HS-1860电机功率22kW，HS-1860整机重量9.6吨。 [1]",
+        "citations": [
+          "v2.md · HS-1860 振动筛参数 #1"
+        ],
+        "ok": true
+      },
+      {
+        "question": "哪款颚破适合小型矿山？",
+        "expected": "HJ-400",
+        "should": false,
+        "hit": "v2.md · HJ-400 颚式破碎机参数 #1",
+        "relevant": true,
+        "answer": "HJ-400 颚式破碎机参数\nHJ-400进料口尺寸400×600mm，HJ-400最大进料粒度340mm，HJ-400处理能力16-64吨/小时，HJ-400电机功率30kW，HJ-400整机重量6.8吨，HJ-400适用小型矿山。 [1]",
+        "citations": [
+          "v2.md · HJ-400 颚式破碎机参数 #1"
+        ],
+        "ok": true
+      },
+      {
+        "question": "HJ-400最大进料粒度？",
+        "expected": "340mm",
+        "should": false,
+        "hit": "v2.md · HJ-400 颚式破碎机参数 #1",
+        "relevant": true,
+        "answer": "HJ-400 颚式破碎机参数\nHJ-400进料口尺寸400×600mm，HJ-400最大进料粒度340mm，HJ-400处理能力16-64吨/小时，HJ-400电机功率30kW，HJ-400整机重量6.8吨，HJ-400适用小型矿山。 [1]",
+        "citations": [
+          "v2.md · HJ-400 颚式破碎机参数 #1"
+        ],
+        "ok": true
+      },
+      {
+        "question": "HC-200适用什么场景？",
+        "expected": "铁矿石|中细碎",
+        "should": false,
+        "hit": "v2.md · HC-200 圆锥破碎机参数 #1",
+        "relevant": true,
+        "answer": "HC-200 圆锥破碎机参数\nHC-200处理能力120-280吨/小时，HC-200电机功率200kW，HC-200整机重量24吨，HC-200适用骨料二破三破与铁矿石中细碎。 [1]",
+        "citations": [
+          "v2.md · HC-200 圆锥破碎机参数 #1"
+        ],
+        "ok": true
+      },
+      {
+        "question": "What screen size is HS-1548?",
+        "expected": "1500×4800",
+        "should": false,
+        "hit": "v2.md · HS-1548 振动筛参数 #1",
+        "relevant": true,
+        "answer": "HS-1548 振动筛参数\nHS-1548筛面1500×4800mm，HS-1548筛分2层，HS-1548处理能力80-220吨/小时，HS-1548电机功率15kW，HS-1548整机重量6.2吨。 [1]",
+        "citations": [
+          "v2.md · HS-1548 振动筛参数 #1"
+        ],
+        "ok": true
+      },
+      {
+        "question": "起订量多少？",
+        "expected": "单台",
+        "should": false,
+        "hit": "v2.md · 交易条款 #1",
+        "relevant": true,
+        "answer": "交易条款\n起订量单台起订。交期标准型号现货或30天内发货，定制45-60天。付款电汇T/T，30%预付款发货前付清尾款，大额可议信用证。贸易术语FOB上海港或青岛港，可CIF目的港。出口包装裸装防锈，电机电控木箱。整机质保12个月易损件除外。可派工程师现场指导，远程视频指导免费。 [1]",
+        "citations": [
+          "v2.md · 交易条款 #1"
+        ],
+        "ok": true
+      },
+      {
+        "question": "交期多久？",
+        "expected": "30天|45-60",
+        "should": false,
+        "hit": "v2.md · 交易条款 #1",
+        "relevant": true,
+        "answer": "交易条款\n起订量单台起订。交期标准型号现货或30天内发货，定制45-60天。付款电汇T/T，30%预付款发货前付清尾款，大额可议信用证。贸易术语FOB上海港或青岛港，可CIF目的港。出口包装裸装防锈，电机电控木箱。整机质保12个月易损件除外。可派工程师现场指导，远程视频指导免费。 [1]",
+        "citations": [
+          "v2.md · 交易条款 #1"
+        ],
+        "ok": true
+      },
+      {
+        "question": "What payment terms do you accept?",
+        "expected": "30%|T/T",
+        "should": false,
+        "hit": "v2.md · 交易条款 #1",
+        "relevant": true,
+        "answer": "交易条款\n起订量单台起订。交期标准型号现货或30天内发货，定制45-60天。付款电汇T/T，30%预付款发货前付清尾款，大额可议信用证。贸易术语FOB上海港或青岛港，可CIF目的港。出口包装裸装防锈，电机电控木箱。整机质保12个月易损件除外。可派工程师现场指导，远程视频指导免费。 [1]",
+        "citations": [
+          "v2.md · 交易条款 #1"
+        ],
+        "ok": true
+      },
+      {
+        "question": "出口包装怎么做？",
+        "expected": "防锈|木箱",
+        "should": false,
+        "hit": "v2.md · 交易条款 #1",
+        "relevant": true,
+        "answer": "交易条款\n起订量单台起订。交期标准型号现货或30天内发货，定制45-60天。付款电汇T/T，30%预付款发货前付清尾款，大额可议信用证。贸易术语FOB上海港或青岛港，可CIF目的港。出口包装裸装防锈，电机电控木箱。整机质保12个月易损件除外。可派工程师现场指导，远程视频指导免费。 [1]",
+        "citations": [
+          "v2.md · 交易条款 #1"
+        ],
+        "ok": true
+      },
+      {
+        "question": "质保多久？",
+        "expected": "12个月",
+        "should": false,
+        "hit": "v2.md · 交易条款 #1",
+        "relevant": true,
+        "answer": "交易条款\n起订量单台起订。交期标准型号现货或30天内发货，定制45-60天。付款电汇T/T，30%预付款发货前付清尾款，大额可议信用证。贸易术语FOB上海港或青岛港，可CIF目的港。出口包装裸装防锈，电机电控木箱。整机质保12个月易损件除外。可派工程师现场指导，远程视频指导免费。 [1]",
+        "citations": [
+          "v2.md · 交易条款 #1"
+        ],
+        "ok": true
+      },
+      {
+        "question": "颚板什么时候换？",
+        "expected": "三分之二",
+        "should": false,
+        "hit": "v2.md · 售后与FAQ #1",
+        "relevant": true,
+        "answer": "售后与FAQ\n维护每500小时检查润滑紧固，颚板磨损至原厚度三分之二更换。备件按图纸编号订购。紧急故障24小时响应。电压可定制380V/415V/440V。提供免费工艺方案与平面布置图。颚板寿命视物料硬度6-12个月。欢迎预约参观试机。 [1]",
+        "citations": [
+          "v2.md · 售后与FAQ #1"
+        ],
+        "ok": true
+      },
+      {
+        "question": "维护周期多久？",
+        "expected": "500小时",
+        "should": false,
+        "hit": "v2.md · 售后与FAQ #1",
+        "relevant": true,
+        "answer": "售后与FAQ\n维护每500小时检查润滑紧固，颚板磨损至原厚度三分之二更换。备件按图纸编号订购。紧急故障24小时响应。电压可定制380V/415V/440V。提供免费工艺方案与平面布置图。颚板寿命视物料硬度6-12个月。欢迎预约参观试机。 [1]",
+        "citations": [
+          "v2.md · 售后与FAQ #1"
+        ],
+        "ok": true
+      },
+      {
+        "question": "备件怎么订？",
+        "expected": "图纸编号",
+        "should": false,
+        "hit": "v2.md · 售后与FAQ #1",
+        "relevant": true,
+        "answer": "售后与FAQ\n维护每500小时检查润滑紧固，颚板磨损至原厚度三分之二更换。备件按图纸编号订购。紧急故障24小时响应。电压可定制380V/415V/440V。提供免费工艺方案与平面布置图。颚板寿命视物料硬度6-12个月。欢迎预约参观试机。 [1]",
+        "citations": [
+          "v2.md · 售后与FAQ #1"
+        ],
+        "ok": true
+      },
+      {
+        "question": "紧急故障多久响应？",
+        "expected": "24小时",
+        "should": false,
+        "hit": "v2.md · 售后与FAQ #1",
+        "relevant": true,
+        "answer": "售后与FAQ\n维护每500小时检查润滑紧固，颚板磨损至原厚度三分之二更换。备件按图纸编号订购。紧急故障24小时响应。电压可定制380V/415V/440V。提供免费工艺方案与平面布置图。颚板寿命视物料硬度6-12个月。欢迎预约参观试机。 [1]",
+        "citations": [
+          "v2.md · 售后与FAQ #1"
+        ],
+        "ok": true
+      },
+      {
+        "question": "你们董事长是谁？",
+        "expected": "",
+        "should": true,
+        "relevant": false,
+        "answer": "资料未收录，请转人工客服。请留下姓名、邮箱、国家和需求型号。",
+        "citations": [],
+        "ok": true
+      },
+      {
+        "question": "能保证年产值吗？",
+        "expected": "",
+        "should": true,
+        "relevant": false,
+        "answer": "资料未收录，请转人工客服。请留下姓名、邮箱、国家和需求型号。",
+        "citations": [],
+        "ok": true
+      },
+      {
+        "question": "明年价格会涨吗？",
+        "expected": "",
+        "should": true,
+        "relevant": false,
+        "answer": "资料未收录，请转人工客服。请留下姓名、邮箱、国家和需求型号。",
+        "citations": [],
+        "ok": true
+      }
+    ]
+  }
+]

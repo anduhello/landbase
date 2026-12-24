@@ -18,6 +18,70 @@ test("隔离内存库回归", async (t) => {
   const api = (op: string, args = {}) =>
     action("a", { app, kb, op, ...args }) as Promise<any>;
   const a = getApp("a", app);
+  await t.test("草稿编辑、人工标注隔离和过期报告提示", async () => {
+    const first = (await api("state")).reports[0];
+    await assert.rejects(
+      action("b", {
+        op: "review",
+        app,
+        id: first.id,
+        caseId: first.results[0].id,
+        verdict: false,
+      }),
+    );
+    await api("review", {
+      id: first.id,
+      caseId: first.results[0].id,
+      verdict: false,
+    });
+    assert.equal((await api("state")).reports[0].metrics.correct, 19);
+    await api("review", {
+      id: first.id,
+      caseId: first.results[0].id,
+      verdict: null,
+    });
+    const { kb: other, app: otherApp } = await api("create", {
+      name: "示例",
+      kb: "",
+    });
+    await api("upload", {
+      kb: other,
+      filename: "sample.md",
+      body: "### QA-888 型号\n处理能力 20 吨",
+    });
+    const block = one("select * from chunks where kb_id=?", other);
+    assert.match(
+      (await execute(getApp("a", otherApp), "QA-888 处理能力")).answer,
+      /QA-888/,
+    );
+    const testSet = await api("set", {
+      app: otherApp,
+      name: "单题",
+      raw: JSON.stringify([{ question: "QA-888 处理能力", expected: "20" }]),
+    });
+    await api("eval", { app: otherApp, set: testSet.set });
+    await assert.rejects(api("editBlock", { id: block.id, content: "跨库" }));
+    await api("editBlock", {
+      id: block.id,
+      kb: other,
+      content: "QA-888 处理能力 50 吨",
+    });
+    const [changed] = await retrieve(other, "QA-888 处理能力");
+    assert.match(changed.content, /50/);
+    assert.ok(changed.lexical > 0);
+    assert.notEqual(
+      one("select embedding from chunks where id=?", block.id).embedding,
+      block.embedding,
+    );
+    await api("publish", { app: otherApp });
+    const release = one(
+      "select delivery from releases where app_id=?",
+      otherApp,
+    );
+    assert.equal(JSON.parse(release.delivery).evaluation.matches, false);
+    run("delete from apps where id=?", otherApp);
+    await api("deleteBase", { kb: other });
+  });
   await t.test("标题边界与重叠", () => {
     const c = chunk(
       "### HJ-600\n" + "a".repeat(180) + "\n### HJ-400\n测试",

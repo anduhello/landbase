@@ -23,16 +23,14 @@ const expected = [
 export function parseSet(raw: string) {
   const data = raw.trim().startsWith("[")
     ? JSON.parse(raw)
-    : raw
-        .split(/\r?\n/)
-        .flatMap((line) =>
-          Array.from(line.matchAll(/(?:^|[：\s])(\d+)\s+(.+?[?？])/g), (m) => ({
-            category: line.split("：")[0],
-            question: m[2],
-            expected: expected[+m[1] - 1] || "",
-            handoff: +m[1] >= 18,
-          })),
-        );
+    : raw.split(/\r?\n/).flatMap((line) =>
+        Array.from(line.matchAll(/(?:^|[：\s])(\d+)\s+(.+?[?？])/g), (m) => ({
+          category: line.split("：")[0],
+          question: m[2],
+          expected: expected[+m[1] - 1] || "",
+          handoff: +m[1] >= 18,
+        })),
+      );
   return z
     .array(
       z
@@ -67,10 +65,22 @@ export async function evaluate(app: Row, cases: Row[]) {
           c.expected
             .split("|")
             .every((s: string) => clean(r.answer).includes(clean(s)));
-      results.push({ ...c, ...r, ok });
+      const relevant = r.evidence.some((h) =>
+        c.expected
+          .split("|")
+          .every((v: string) => clean(h.text).includes(clean(v))),
+      );
+      results.push({
+        ...c,
+        ...r,
+        ok,
+        relevant,
+        evidence: r.evidence.map((h) => h.source),
+      });
     } catch (e) {
       results.push({
         ...c,
+        handoff: false,
         error: explain(e),
         ok: false,
         ms: Date.now() - t,
@@ -78,18 +88,23 @@ export async function evaluate(app: Row, cases: Row[]) {
       });
     }
   }
+  return { results, metrics: summarize(results) };
+}
+export function summarize(results: Row[]) {
   const normal = results.filter((x) => !x.should),
     manual = results.filter((x) => x.should);
   const metrics = {
     total: results.length,
     correct: results.filter((x) => x.ok).length,
     normal: normal.length,
-    hits: normal.filter((x) => x.hit).length,
+    hits: normal.filter((x) => x.relevant).length,
+    k: 3,
+    reviewed: results.filter((x) => typeof x.review === "boolean").length,
     cited: normal.filter((x) => x.citations.length).length,
     manual: manual.length,
-    transferred: manual.filter((x) => x.ok).length,
+    transferred: manual.filter((x) => !x.error && x.handoff).length,
     ms: results.reduce((s, x) => s + x.ms, 0),
     cost: results.reduce((s, x) => s + (x.cost || 0), 0),
   };
-  return { results, metrics };
+  return metrics;
 }

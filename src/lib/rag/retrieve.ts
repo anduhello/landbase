@@ -6,7 +6,12 @@ export function cosine(a: number[], b: number[]) {
     x.reduce((s, v, i) => s + v * y[i], 0);
   return dot(a, b) / (Math.sqrt(dot(a, a) * dot(b, b)) || 1);
 }
-export async function retrieve(kb: string, q: string, frozen?: any[]) {
+export async function retrieve(
+  kb: string,
+  q: string,
+  frozen?: any[],
+  limit = 5,
+) {
   const n = norm(q),
     models: string[] = n.match(/[a-z]+-\d+/g) || [],
     tokens = [...new Set(words(q))].filter(
@@ -77,17 +82,30 @@ export async function retrieve(kb: string, q: string, frozen?: any[]) {
   });
   const top = Math.max(...list.map((x) => x.lexical), 1e-12),
     max = Math.max(...list.map((x) => x.vector), 1e-12);
-  return list
+  const blended = list
     .map((x) => ({
       ...x,
+      blend: (0.45 * x.vector) / max + (0.25 * x.lexical) / top,
+    }))
+    .sort((a, b) => b.blend - a.blend);
+  return blended
+    .map((x, i) => ({
+      ...x,
+      before: i + 1,
       score:
+        x.blend +
         (x.exact ? 2 : 0) +
-        (0.45 * x.vector) / max +
-        (0.25 * x.lexical) / top +
         (0.3 * x.count) / Math.max(tokens.length, 1),
+      reason:
+        models.length && !x.exact
+          ? "型号不符"
+          : !x.eligible
+            ? "证据不足"
+            : (x.exact ? "匹配型号 +2 · " : "") + "命中 " + x.count + " 个词项",
     }))
     .sort(
       (a, b) => Number(b.eligible) - Number(a.eligible) || b.score - a.score,
     )
-    .slice(0, 5);
+    .slice(0, limit)
+    .map((x, i) => ({ ...x, rank: i + 1, selected: x.eligible && i < 3 }));
 }

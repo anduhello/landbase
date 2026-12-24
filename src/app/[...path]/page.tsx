@@ -1,3 +1,4 @@
+import Delivery from "@/components/Delivery";
 import { user } from "@/lib/auth";
 import { redirect, notFound } from "next/navigation";
 import { one } from "@/lib/db";
@@ -9,6 +10,14 @@ export default async function Page({
   params: Promise<{ path: string[] }>;
 }) {
   const { path } = await params;
+  if (path[0] === "report") {
+    const r = one(
+      "select delivery from releases where report_token=?",
+      path[1] || "",
+    );
+    if (!r?.delivery) notFound();
+    return <Delivery data={JSON.parse(r.delivery)} />;
+  }
   if (path[0] === "share") {
     const r = one(
       "select snapshot,version from releases where id=?",

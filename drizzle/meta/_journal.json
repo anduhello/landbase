@@ -29,6 +29,13 @@
       "when": 1798131897367,
       "tag": "0003_contacts",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1798137387480,
+      "tag": "0004_delivery",
+      "breakpoints": true
     }
   ]
 }

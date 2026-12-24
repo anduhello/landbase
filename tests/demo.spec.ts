@@ -33,7 +33,7 @@ test("录制本地演示", async ({ browser, baseURL }) => {
     .locator("input[name=q]")
     .pressSequentially("HJ-600 处理能力", { delay: 110 });
   await click("检索");
-  await page.locator("article").first().scrollIntoViewIfNeeded();
+  await page.locator("article:visible").first().scrollIntoViewIfNeeded();
   await see();
   await click("问答调试");
   for (const q of ["HJ-750 功率是多少？", "你们董事长是谁？"]) {
@@ -44,6 +44,8 @@ test("录制本地演示", async ({ browser, baseURL }) => {
     await see(4200);
   }
   await click("工作流");
+  await click("运行");
+  await expect(page.locator(".tracePanel")).toContainText("条件分支 · 命中");
   await see();
   await click("评测中心");
   await click("运行评测");
@@ -56,7 +58,10 @@ test("录制本地演示", async ({ browser, baseURL }) => {
   await see(3000);
   await click("发布交付");
   await click("发布新版本");
-  await see(5500);
+  await see(2000);
+  const href = await page.getByText("交付报告 ↗").getAttribute("href");
+  await page.goto(href!);
+  await see(4200);
   await ctx.close();
-  await page.video()!.saveAs("data/demo.webm");
+  await page.video()!.saveAs("data/demo-v2.webm");
 });

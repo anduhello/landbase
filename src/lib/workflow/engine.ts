@@ -33,6 +33,15 @@ export function order(graph: Row) {
           : edges.some((e) => e.target === node.id)),
       "请从唯一开始节点连通所有节点",
     );
+    if (kind === "条件分支")
+      check(
+        out.every(
+          (e) =>
+            !e.sourceHandle ||
+            e.sourceHandle === (e.label === "命中" ? "hit" : "miss"),
+        ),
+        "分支出口和连线标签不一致",
+      );
     check(
       kind === "结束"
         ? out.length === 0
@@ -70,7 +79,15 @@ export async function execute(
       const kind = node.data.label;
       if (kind !== "开始" && !active.has(node.id)) continue;
       const t = Date.now(),
-        step: Row = { kind, input: answer || q };
+        step: Row = {
+          nodeId: node.id,
+          kind,
+          input:
+            kind === "条件分支" || kind === "LLM"
+              ? { question: q, sources: hits.map((h) => h.source_label) }
+              : answer || q,
+          tokens: 0,
+        };
       trace.push(step);
       try {
         if (kind === "知识检索")
@@ -101,6 +118,8 @@ export async function execute(
             hits,
             send,
           );
+          step.tokens = result.input + result.output;
+          step.model = result.model;
           answer = result.answer;
           model = result.model;
           input += result.input;
@@ -125,6 +144,9 @@ export async function execute(
             (kind !== "条件分支" || e.label === branch)
           )
             active.add(e.target);
+      } catch (e) {
+        step.error = explain(e);
+        throw e;
       } finally {
         step.ms = Date.now() - t;
       }
@@ -145,11 +167,12 @@ export async function execute(
       cost,
       model,
       hit: hits[0]?.source_label,
+      evidence: hits.map((x) => ({ source: x.source_label, text: x.content })),
       ms: Date.now() - start,
       trace,
     };
   } catch (e) {
-    trace.push({ error: explain(e) });
+    if (!trace.at(-1)?.error) trace.push({ error: explain(e) });
     throw e;
   } finally {
     run(

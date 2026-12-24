@@ -99,9 +99,15 @@ export async function generate(
   hits: Row[],
   send: (s: string) => void,
 ) {
-  const prompt = app.prompt_template.replace(
-    /\{context\}|\{question\}/g,
-    (k: string) =>
+  const rules = app.policies ? JSON.parse(app.policies) : {};
+  const prompt = [
+    rules.grounded ? "仅依据资料回答。" : "",
+    rules.cite ? "必须用 [1] 等序号引用资料。" : "",
+    rules.transfer ? "证据不足时明确转人工，不附引用。" : "",
+    app.prompt_template,
+  ]
+    .join("\n")
+    .replace(/\{context\}|\{question\}/g, (k: string) =>
       k === "{context}"
         ? hits
             .map(
@@ -110,7 +116,7 @@ export async function generate(
             )
             .join("\n")
         : q,
-  );
+    );
   for (const id of [...new Set([app.model_id, app.fallback].filter(Boolean))]) {
     const start = Date.now();
     let model = id,
@@ -122,7 +128,7 @@ export async function generate(
     try {
       if (id === "local") {
         const answer =
-          hits[0].content.replace(/^.*?｜/, "").replace(/^#+.*\n/, "") + " [1]";
+          hits[0].content.replace(/^.*?｜/, "").replace(/^#+\s*/, "") + " [1]";
         send(answer);
         status = "ok";
         return { answer, input, output, cost, model };
