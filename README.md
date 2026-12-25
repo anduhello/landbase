@@ -1,5 +1,7 @@
 # 落地台 Landbase v0.2
 
+[技术架构报告（PowerPoint，含逐页备注）](docs/Landbase-architecture.pptx) · [讲稿与技术追问](docs/Landbase-talk.md)
+
 给实施人员使用的单机 AI 应用工作台。一个外贸询盘示例贯穿调研、入库、调试、评测、发布与留资。示例企业和产品均为虚构。界面与代码可离线演示，接入兼容模型后可使用真实向量和流式生成。
 
 [第二版验收与演示脚本](docs/V2.md) · [录屏](docs/demo-v2.mp4) · [交付报告样例](docs/sample-report.pdf) · [设计与接口](docs/ARCHITECTURE.md) · [首版测试报告](docs/TEST-REPORT.md) · [逐题证据](docs/results.json) · [部署与恢复](docs/DEPLOY.md)
