@@ -9,3 +9,5 @@ test-results/
 *.local
 .venv/
 next-env.d.ts
+
+~$*.pptx

@@ -1,0 +1,477 @@
+.navGroup,
+.cap,
+.score,
+.baseRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.navGroup {
+  padding: 14px 10px 10px 17px;
+  color: #465775;
+}
+.navGroup:after {
+  content: "";
+  height: 1px;
+  background: var(--line);
+  flex: 1;
+}
+aside .logo svg {
+  width: 46px;
+  height: 46px;
+}
+nav button svg.lucide,
+header .icon svg {
+  width: 22px;
+  height: 22px;
+}
+footer {
+  font-size: 13px;
+  padding-inline: 6px;
+  gap: 6px;
+}
+header .good {
+  white-space: nowrap;
+}
+.guide {
+  margin: auto;
+  border: 1px solid var(--line);
+  width: min(450px, 92vw);
+  padding: 24px;
+  border-radius: 16px;
+  box-shadow: 0 14px 64px #0b285428;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.guide::backdrop {
+  background: #10214350;
+}
+.guide p,
+.dash p {
+  margin: 14px 0;
+  color: #506381;
+}
+.guide form {
+  margin-top: 22px;
+  justify-content: flex-end;
+}
+.dash {
+  --space: clamp(16px, 1.55vw, 28px);
+  max-width: 1500px;
+  margin: auto;
+  color: #0a1c3c;
+}
+.dash section {
+  padding: 16px var(--space) 12px;
+  margin: 0;
+  border-color: #dbe5f5;
+  box-shadow: 0 6px 20px #1134660c;
+}
+.dash h1 {
+  font-size: clamp(27px, 2.3vw, 38px);
+  margin: 0 auto 0 8px;
+}
+.dash h2 {
+  font-size: clamp(21px, 1.7vw, 28px);
+  color: inherit;
+}
+.dash .link,
+.dash .icon {
+  margin: 0;
+  padding: 2px;
+  font-weight: 600;
+  gap: 2px;
+}
+.dash .link:hover {
+  text-decoration: underline;
+}
+.dash .actions {
+  margin: 0 2px 20px;
+}
+.actions button {
+  padding: 10px 22px;
+  font-size: 17px;
+  font-weight: 600;
+}
+.dash .journey {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(18px, 1.5vw, 28px) 2.8% 26px;
+  background:
+    radial-gradient(ellipse at 84% 100%, #d8e9ff, transparent 51%),
+    linear-gradient(115deg, #f8fbff, #e9f3ff);
+  border-color: #cfe0fa;
+  margin-bottom: var(--space);
+}
+.glass {
+  position: absolute;
+  inset: 0 0 0 70%;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(
+      -26deg,
+      transparent 0 49px,
+      #82aff93d 50px,
+      transparent 51px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 77px,
+      #82aff92b 78px,
+      transparent 79px
+    );
+  mask-image: linear-gradient(90deg, transparent, black 24%);
+}
+.glass:before {
+  content: "";
+  position: absolute;
+  inset: 4% 0 -1%;
+  background: url(/layers.webp) center/contain no-repeat;
+}
+.route {
+  width: 72%;
+  position: relative;
+}
+.route h2 {
+  font-size: clamp(24px, 2.1vw, 36px);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.route .cap span {
+  border: 1px solid #cdd9eb;
+  border-radius: 9px;
+  padding: 2px 13px;
+  color: #51617a;
+  background: #ecf2fa;
+  white-space: nowrap;
+}
+.count {
+  font-size: 18px;
+  color: #536889;
+  margin: 3px 0 16px;
+}
+.count b {
+  font-size: 24px;
+  color: var(--blue);
+  margin-left: 9px;
+}
+.steps {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+}
+.steps button {
+  position: relative;
+  isolation: isolate;
+  flex-direction: column;
+  background: none;
+  border: none;
+  padding: 0;
+  gap: 5px;
+  font-size: clamp(14px, 1.1vw, 18px);
+  font-weight: 600;
+}
+.steps button:not(:last-child):before {
+  content: "";
+  position: absolute;
+  top: 18px;
+  height: 4px;
+  left: 50%;
+  width: 100%;
+  background: #c5d3e9;
+  z-index: -1;
+}
+.steps .complete:has(+ .complete):before {
+  background: #23be64;
+}
+.steps .complete:has(+ .nextStep):before {
+  background: linear-gradient(90deg, #23be64 50%, #c5d3e9 50%);
+}
+.steps span {
+  border-radius: 100%;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  background: #e8effb;
+  color: #526685;
+  border: 3px solid #c5d3e9;
+  font-size: 22px;
+}
+.steps .complete span {
+  color: white;
+  background: #2dbd68;
+  border: 2px solid white;
+}
+.steps .nextStep span,
+.steps button:hover span {
+  background: white;
+  color: var(--blue);
+  border-color: var(--blue);
+}
+.steps span svg.lucide {
+  width: 23px;
+  height: 23px;
+  stroke-width: 2.6;
+}
+.dashGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
+  gap: var(--space);
+  align-items: start;
+  font-size: clamp(14px, 1.08vw, 18px);
+}
+.dashGrid section + section {
+  margin-top: var(--space);
+}
+.dash .item,
+.baseRow {
+  flex-wrap: nowrap;
+  gap: clamp(8px, 1vw, 17px);
+  padding: 17px 0;
+  border: 0;
+  border-radius: 0;
+  width: 100%;
+  text-align: left;
+}
+.dash .item + .item,
+.baseRow + .baseRow,
+.measure {
+  border-top: 1px solid var(--line);
+}
+.tile {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(140deg, #eff5ff, #e4eeff);
+  border-radius: 12px;
+  width: clamp(42px, 3.7vw, 60px);
+  aspect-ratio: 1;
+  flex: none;
+  color: #1867ff;
+}
+.tile svg.lucide {
+  width: 55%;
+  height: 55%;
+  fill: #b8d5ff;
+}
+.desc {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.desc b {
+  font-size: 1.12em;
+}
+.desc small {
+  margin-top: 3px;
+  color: #546482;
+  font-size: 0.88em;
+}
+.badge {
+  font-size: 0.84em;
+  border-radius: 22px;
+  padding: 4px 11px;
+  background: #f0f3f8;
+  color: #53647d;
+  white-space: nowrap;
+}
+.badge:before {
+  content: "";
+  display: inline-block;
+  border-radius: 50%;
+  width: 7px;
+  height: 7px;
+  background: currentColor;
+  margin-right: 7px;
+}
+.badge.live {
+  background: #e4f9ec;
+  color: #078339;
+}
+.baseRow {
+  padding: 14px 0;
+}
+.baseRow .tile svg {
+  fill: white;
+}
+.baseRow .tile {
+  width: clamp(42px, 3.45vw, 56px);
+}
+.score {
+  margin: 10px 0 12px;
+  gap: 22px;
+}
+.score b {
+  font:
+    700 clamp(40px, 3.3vw, 56px)/1.3 "Segoe UI",
+    sans-serif;
+  color: var(--blue);
+}
+.score span {
+  border-left: 2px solid #c4d0e2;
+  padding-left: 20px;
+}
+.trend {
+  width: 100%;
+  color: var(--blue);
+  font-size: 14px;
+  fill: #465b7b;
+  margin-bottom: 22px;
+}
+.measure {
+  display: grid;
+  grid-template-columns: 22% 1fr 16%;
+  align-items: center;
+  padding: 14px 0;
+  gap: 8px;
+}
+.measure i {
+  background: #e1e9f4;
+  height: 13px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+.measure i span {
+  display: block;
+  height: 100%;
+  background: var(--blue);
+  border-radius: inherit;
+}
+.measure:last-child i span {
+  background: #20b95e;
+}
+.measure > span {
+  text-align: right;
+  white-space: nowrap;
+}
+.blank {
+  padding: 38px 10px;
+  text-align: center;
+}
+@media (max-width: 1220px) {
+  .badge {
+    display: none;
+  }
+  .route {
+    width: 79%;
+  }
+  .glass {
+    left: 77%;
+  }
+}
+@media (max-width: 1060px) {
+  .dashGrid {
+    grid-template-columns: 1fr;
+  }
+  .badge {
+    display: inline;
+  }
+  .trend {
+    max-height: 255px;
+  }
+  .route {
+    width: 100%;
+  }
+  .glass {
+    inset: 0 0 46% 70%;
+  }
+  .route .cap {
+    width: 75%;
+  }
+}
+@media (max-width: 660px) {
+  header {
+    gap: 6px;
+  }
+  header select {
+    min-width: 0;
+    flex: 1;
+  }
+  header .good {
+    font-size: 11px;
+    padding: 5px;
+  }
+  .dash h1 {
+    margin-left: 0;
+    font-size: 23px;
+  }
+  .cap {
+    gap: 8px;
+  }
+  .actions button {
+    font-size: 13px;
+    padding: 7px 9px;
+    gap: 4px;
+  }
+  .actions svg.lucide {
+    width: 16px;
+  }
+  .dash .journey {
+    padding: 16px 12px;
+  }
+  .glass {
+    inset: 0 0 66% 72%;
+  }
+  .route .cap {
+    flex-wrap: wrap;
+  }
+  .route h2 {
+    font-size: 18px;
+  }
+  .route .cap span {
+    font-size: 11px;
+    padding: 1px 6px;
+  }
+  .count {
+    font-size: 14px;
+    margin: 4px 0 10px;
+  }
+  .count b {
+    font-size: 18px;
+  }
+  .steps {
+    grid-template-columns: repeat(3, 1fr);
+    row-gap: 14px;
+  }
+  .steps button:nth-child(3):before {
+    display: none;
+  }
+  .steps button {
+    font-size: 13px;
+  }
+  .badge {
+    display: none;
+  }
+  .dash .item {
+    display: grid;
+    grid-template-columns: auto 1fr auto auto auto;
+    gap: 5px;
+  }
+  .item .tile {
+    width: 34px;
+  }
+  .desc small {
+    font-size: 12px;
+  }
+  .dash .item .desc {
+    grid-column: 2/-1;
+  }
+  .dash .item button:nth-of-type(1) {
+    grid-column: 2;
+    justify-self: end;
+  }
+  .measure {
+    grid-template-columns: 23% 1fr 20%;
+  }
+  .dash h2 {
+    font-size: 19px;
+  }
+  .trend {
+    font-size: 17px;
+  }
+  .dash .actions {
+    flex-wrap: wrap;
+  }
+  .guide form {
+    flex-wrap: wrap;
+  }
+}

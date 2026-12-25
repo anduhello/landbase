@@ -16,9 +16,9 @@ test("注册到发布与撤销", async ({ page, browser }) => {
   await expect(page.locator("tbody tr")).toHaveCount(20);
   await click("运行评测");
   await expect(page.getByLabel("对比版本")).toBeVisible();
-  await page.screenshot({ path: "docs/evals.png" });
+  await page.screenshot({ path: "test-results/evals.png" });
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.screenshot({ path: "docs/mobile.png" });
+  await page.screenshot({ path: "test-results/mobile.png" });
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth),
   ).toBeLessThanOrEqual(390);

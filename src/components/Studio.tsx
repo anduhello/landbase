@@ -1,6 +1,7 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, Fragment, useRef } from "react";
 import {
+  CircleHelp,
   Layers,
   House,
   ClipboardList,
@@ -16,7 +17,8 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { Chat } from "./Chat";
-import { Journey, Block, Ranking, Totals, Policy } from "./Implementation";
+import Dashboard, { type State } from "./Dashboard";
+import { Block, Ranking, Totals, Policy } from "./Implementation";
 import Flow from "./Flow";
 import Evals from "./Evals";
 type R = Record<string, any>;
@@ -68,7 +70,8 @@ export default function Studio({
   email: string;
   path: string[];
 }) {
-  const [s, set] = useState<R>(),
+  const help = useRef<HTMLDialogElement>(null);
+  const [s, set] = useState<R & State>(),
     [err, fail] = useState(""),
     [busy, wait] = useState(false),
     [reg, register] = useState(false),
@@ -239,14 +242,20 @@ export default function Studio({
           {names.map((name, i) => {
             const Icon = icons[i];
             return (
-              <button
-                key={i}
-                className={page === i ? "selected" : ""}
-                onClick={() => go(i)}
-              >
-                <Icon />
-                {name}
-              </button>
+              <Fragment key={i}>
+                {(i === 1 || i === 6) && (
+                  <div className="navGroup">
+                    {i === 1 ? "应用构建" : "交付管理"}
+                  </div>
+                )}
+                <button
+                  className={page === i ? "selected" : ""}
+                  onClick={() => go(i)}
+                >
+                  <Icon />
+                  {name}
+                </button>
+              </Fragment>
             );
           })}
         </nav>
@@ -287,54 +296,31 @@ export default function Studio({
         <span className="good">
           ●　{a && a.model_id !== "local" ? "模型模式" : "本地模式"}
         </span>
+        <button
+          aria-label="使用帮助"
+          className="icon"
+          onClick={() => help.current?.showModal()}
+        >
+          <CircleHelp />
+        </button>
       </header>
+      <dialog ref={help} className="guide">
+        <h2>工作台使用帮助</h2>
+        <p>
+          点击「导入示例」可创建独立的华工重机应用并运行 20
+          道评测题。点击「新建应用」可从调研表开始。
+        </p>
+        <p>
+          点击进度节点进入对应页面。绿色表示已有记录，蓝色标出下一步。更改配置后请重新评测。发布后有新调用时，用量复盘节点会亮起。
+        </p>
+        <form method="dialog">
+          <button className="blue">知道了</button>
+        </form>
+      </dialog>
       <main className="workspace">
         {alert}
-        {(page !== 6 || !app) && <h1>{names[page]}</h1>}
-        {page === 0 && (
-          <>
-            <Journey s={s} go={go} />
-            <section>
-              <div className="row">
-                <h2>我的应用</h2>
-                <button disabled={busy} onClick={() => act({ op: "demo" })}>
-                  导入华工重机示例并评测
-                </button>
-                <button className="blue" onClick={() => go(1)}>
-                  ＋ 新建应用
-                </button>
-              </div>
-              {!app && (
-                <p>从外贸调研模板开始，或导入虚构设备资料，体验 20 题评测。</p>
-              )}
-              {s.list.map((x: R) => (
-                <div className="item" key={x.id}>
-                  <Box />
-                  <b>{x.name}</b>
-                  <small>
-                    {s.bases.find((y: R) => y.id === x.kb_id)?.name || "未绑定"}{" "}
-                    ·{" "}
-                    {x.published_version
-                      ? "发布过 v" + x.published_version
-                      : "草稿"}
-                  </small>
-                  <button onClick={() => go(3, x.id)}>调试</button>
-                  <button onClick={() => go(6, x.id)}>评测</button>
-                </div>
-              ))}
-            </section>
-            <section>
-              <h2>知识库</h2>
-              {s.bases.map((x: R) => (
-                <button key={x.id} onClick={() => go(2, app, x.id)}>
-                  <BookOpen />
-                  {x.name}
-                </button>
-              ))}
-              <button onClick={() => go(2, app, "")}>管理知识库 →</button>
-            </section>
-          </>
-        )}
+        {page !== 0 && (page !== 6 || !app) && <h1>{names[page]}</h1>}
+        {page === 0 && <Dashboard s={s} go={go} busy={busy} act={act} />}
         {page === 1 && (
           <section>
             <h2>外贸询盘模板</h2>

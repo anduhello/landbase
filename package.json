@@ -2,7 +2,7 @@
   "packageManager": "pnpm@11.25.0",
   "name": "landbase",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.3.0",
   "dependencies": {
     "@xyflow/react": "^13.1.0",
     "bcryptjs": "^3.0.3",

@@ -1,4 +1,5 @@
 import "./style.css";
+import "./dashboard.css";
 export const metadata = {
   title: "落地台 · Landbase",
   description: "从需求调研到应用交付",

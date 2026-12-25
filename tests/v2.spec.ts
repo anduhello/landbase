@@ -18,7 +18,7 @@ test("实施进度、重连、轨迹、人工判定和快照交付", async ({ pa
   const state = () => api({ op: "state", app, kb });
   await page.goto("/dashboard");
   await expect(page.locator(".steps button")).toHaveCount(6);
-  await page.screenshot({ path: "docs/dashboard-v2.png" });
+  await page.screenshot({ path: "test-results/dashboard-v2.png" });
   await click("工作流");
   const node = (id: number) =>
     page.locator('.react-flow__node[data-id="' + id + '"]');
@@ -73,7 +73,7 @@ test("实施进度、重连、轨迹、人工判定和快照交付", async ({ pa
   );
   await click("运行");
   await expect(page.locator(".tracePanel")).toContainText("条件分支 · 命中");
-  await page.screenshot({ path: "docs/workflow-v2.png" });
+  await page.screenshot({ path: "test-results/workflow-v2.png" });
   await page.getByLabel("试跑问题").fill("你们董事长是谁？");
   await click("运行");
   await expect(page.locator(".tracePanel")).toContainText("条件分支 · 未命中");
@@ -91,7 +91,7 @@ test("实施进度、重连、轨迹、人工判定和快照交付", async ({ pa
   await click("运行评测");
   await expect(page.getByText(/只看差异/)).toBeVisible();
   await expect(page.locator("tr.changed")).toHaveCount(1);
-  await page.screenshot({ path: "docs/compare-v2.png" });
+  await page.screenshot({ path: "test-results/compare-v2.png" });
   await page.locator("tr.changed").click();
   await click("标为错误");
   await expect(page.locator("tbody")).toContainText("已复核");
@@ -112,11 +112,11 @@ test("实施进度、重连、轨迹、人工判定和快照交付", async ({ pa
   await guest.getByText("导出 Markdown").click();
   expect((await download).suggestedFilename()).toContain(".md");
   await guest.pdf({
-    path: "docs/sample-report.pdf",
+    path: "test-results/sample-report.pdf",
     format: "A4",
     margin: { top: "12mm", bottom: "12mm", left: "15mm", right: "15mm" },
   });
-  await guest.screenshot({ path: "docs/delivery-v2.png", fullPage: true });
+  await guest.screenshot({ path: "test-results/delivery-v2.png", fullPage: true });
   const reportBefore = await guest.locator("main").innerText();
   const last = (await state()).reports[0];
   await api({

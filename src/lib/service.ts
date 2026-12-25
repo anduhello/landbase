@@ -187,14 +187,29 @@ export async function action(uid: string, b: Row) {
   }
   if (op === "state") {
     const list = await orm.select().from(apps).where(eq(apps.user_id, uid));
-    const bases = rows("select * from knowledge_bases where user_id=?", uid);
+    const bases = rows(
+      `select k.*,
+(select count(*) from documents where kb_id=k.id) as documents,
+(select count(*) from chunks where kb_id=k.id) as chunks
+from knowledge_bases k where k.user_id=?`,
+      uid,
+    );
+    const versions = new Map(
+      rows(
+        "select r.app_id,max(r.version) version from releases r join apps a on a.id=r.app_id where a.user_id=? group by r.app_id",
+        uid,
+      ).map((r) => [r.app_id, r.version]),
+    );
     const a = list.length
       ? getApp(uid, list.find((x) => x.id === app)?.id || list[0].id)
       : null;
     const k = bases.find((x) => x.id === (kb || a?.kb_id)) || bases[0];
     const byApp = (sql: string) => (a ? rows(sql, a.id) : []);
     return {
-      list,
+      list: list.map((x) => ({
+        ...x,
+        liveVersion: versions.get(x.id) ?? null,
+      })),
       bases,
       a,
       k,
@@ -242,6 +257,11 @@ export async function action(uid: string, b: Row) {
               "select count(*) n from chunks where kb_id=? and enabled=1",
               a.kb_id,
             ).n,
+            postReleaseUsage: !!one(
+              "select 1 from usage_logs where app_id=? and created_at>(select max(created_at) from releases where app_id=?) limit 1",
+              a.id,
+              a.id,
+            ),
             ran: !!one(
               "select 1 from workflow_runs where app_id=? and status='ok' limit 1",
               a.id,

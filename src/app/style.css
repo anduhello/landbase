@@ -598,41 +598,12 @@ em {
     width: 100%;
   }
 }
-.steps,
 .flowGrid,
 .pair,
 .compare dl {
   display: grid;
   gap: 12px;
 }
-.steps {
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-}
-.steps button {
-  padding: 14px 6px;
-  font-size: 14px;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-.steps span {
-  background: #eff3fa;
-  border-radius: 50%;
-  height: 24px;
-  width: 24px;
-  display: grid;
-  place-items: center;
-}
-.steps .complete span {
-  background: #def5eb;
-  color: #098058;
-}
-.steps svg:last-child {
-  width: 15px;
-}
-.steps button > svg {
-  color: #8598b7;
-}
-.journey p,
 .muted {
   color: var(--muted);
 }
@@ -758,13 +729,8 @@ em {
 .report {
   overflow-wrap: anywhere;
 }
-@media (max-width: 1250px) {
-  .steps {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
+
 @media (max-width: 760px) {
-  .steps,
   .compare dl {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -776,9 +742,6 @@ em {
   }
   .canvas {
     height: 410px;
-  }
-  .steps button {
-    font-size: 13px;
   }
 }
 @media print {

@@ -63,7 +63,7 @@ function Comparison({ run, title }: { run: R; title: string }) {
   );
 }
 export default function Evals({ s, act, busy }: any) {
-  const [set, pick] = useState(""),
+  const [set, pick] = useState<string>(s.reports[0]?.set_id || ""),
     [version, choose] = useState(""),
     [tab, filter] = useState(0),
     [query, search] = useState(""),

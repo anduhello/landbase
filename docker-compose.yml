@@ -1,6 +1,6 @@
 services:
   app:
-    image: landbase:0.1
+    image: landbase:0.3
     build: .
     env_file: .env
     restart: unless-stopped
