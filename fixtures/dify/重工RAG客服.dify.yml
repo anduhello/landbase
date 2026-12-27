@@ -1,0 +1,195 @@
+app:
+  description: 华工重机外贸询盘客服，虚构示例数据
+  icon: 🏭
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: advanced-chat
+  name: 华工重机询盘助手（Dify 导入）
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/deepseek:0.0.1@example
+kind: app
+version: 0.6.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      enabled: false
+    opening_statement: 您好，我是华工重机询盘助手，可以问我设备参数、交易条款和售后问题。
+    retriever_resource:
+      enabled: true
+    suggested_questions:
+    - HJ-600 处理能力多少？
+    - 交期多久？
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        sourceType: start
+        targetType: knowledge-retrieval
+      id: 1740000000001-source-1740000000002-target
+      source: '1740000000001'
+      sourceHandle: source
+      target: '1740000000002'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: knowledge-retrieval
+        targetType: llm
+      id: 1740000000002-source-1740000000003-target
+      source: '1740000000002'
+      sourceHandle: source
+      target: '1740000000003'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: llm
+        targetType: answer
+      id: 1740000000003-source-1740000000004-target
+      source: '1740000000003'
+      sourceHandle: source
+      target: '1740000000004'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: 开始
+        type: start
+        variables:
+        - label: 客户国家
+          max_length: 48
+          options: []
+          required: false
+          type: text-input
+          variable: customer_country
+      height: 90
+      id: '1740000000001'
+      position:
+        x: 80
+        y: 282
+      positionAbsolute:
+        x: 80
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        dataset_ids:
+        - 00000000-0000-4000-8000-000000000001
+        desc: ''
+        metadata_filtering_mode: disabled
+        multiple_retrieval_config:
+          reranking_enable: true
+          reranking_mode: reranking_model
+          reranking_model:
+            reranking_model_name: bge-reranker
+            reranking_provider_name: langgenius/siliconflow/siliconflow
+          score_threshold: 0.5
+          top_k: 4
+        query_variable_selector:
+        - sys
+        - query
+        retrieval_mode: multiple
+        selected: false
+        title: 知识检索
+        type: knowledge-retrieval
+      height: 90
+      id: '1740000000002'
+      position:
+        x: 380
+        y: 282
+      positionAbsolute:
+        x: 380
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1740000000002'
+          - result
+        desc: ''
+        model:
+          completion_params:
+            max_tokens: 600
+            temperature: 0.2
+          mode: chat
+          name: deepseek-chat
+          provider: langgenius/deepseek/deepseek
+        prompt_template:
+        - id: 00000000-0000-4000-8000-000000000011
+          role: system
+          text: |-
+            你是重工设备外贸知识库助手。只根据检索到的资料回答，参数必须与资料一致。
+            型号必须精确匹配：问 HJ-600 只能引用 HJ-600 的参数，不得混入 HJ-400、HJ-750 等其他型号的数据。
+            每条参数后标注引用来源，格式 [1]。
+            资料中没有的信息，明确说明未收录，并建议转人工客服收集询盘，不要编造。
+            英文提问用英文回答，中文提问用中文回答。回答简洁，先给结论再给参数。
+            客户表达购买意向时，引导留下姓名、邮箱、国家与需求型号。
+            资料：
+            {{#context#}}
+        - id: 00000000-0000-4000-8000-000000000012
+          role: user
+          text: '{{#sys.query#}}'
+        selected: false
+        title: LLM
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 98
+      id: '1740000000003'
+      position:
+        x: 680
+        y: 282
+      positionAbsolute:
+        x: 680
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        answer: |-
+          {{#1740000000003.text#}}
+
+          需要正式报价，请留下姓名、邮箱、国家和需求型号，销售会跟进。
+        desc: ''
+        selected: false
+        title: 直接回复
+        type: answer
+        variables: []
+      height: 90
+      id: '1740000000004'
+      position:
+        x: 980
+        y: 282
+      positionAbsolute:
+        x: 980
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    viewport:
+      x: 0
+      y: 0
+      zoom: 0.8

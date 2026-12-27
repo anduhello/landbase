@@ -40,6 +40,16 @@ pnpm dev
 
 竖线表示所有要点都要出现。编号 Markdown 的答案按原题序号映射，其他题目请用 JSON。最多 100 题，按顺序执行。已有模型费用会随跑批累计。
 
+## 导入 Dify DSL
+
+在 Dify 里先把应用搭好验证，再迁到 Landbase 做交付：Dify 应用菜单导出 DSL（`.yml` / `.yaml`），回到 Landbase 工作台点「导入 Dify DSL」，上传文件或粘贴内容，可绑定已有知识库或自动创建占位知识库。导入后会弹出报告，逐项列明已映射、未迁移和下一步。
+
+支持 Chatflow（advanced-chat）、Workflow、Chatbot（chat）、Agent（agent-chat）和文本生成（completion）导出的 DSL。映射内容：应用名称与描述、LLM 提示词（`{{#context#}}`、`{{#sys.query#}}` 等变量自动转换为 `{context}`、`{question}`）、知识检索的 `top_k` 与 `score_threshold`（阈值按向量相似度过滤，接入向量服务后生效）、模型名称与 `temperature` / `top_p` / `max_tokens` 参数、回复模板的固定前后缀、开始节点变量清单。已有同名模型服务时自动匹配，否则默认本地摘录，到「模型接入」页配置密钥后再在问答设置选择。
+
+边界要说清：**DSL 只含知识库的 dataset id 引用，不含文档内容**，知识库文档必须另行上传到 Landbase 知识库（或绑定已有库），分块会按 Landbase 规则重建。代码、条件分支（自定义条件）、工具、Agent、迭代、模板变换、问题分类等 Landbase 没有对应能力的节点不会静默丢弃，导入报告逐个列明节点名与原因，其余部分照常导入，流程按 Landbase 固定骨架运行（开始 → 知识检索 → 命中/未命中 → LLM/人工转接 → 结束）；HTTP 节点降级为管理员配置的 `WORKFLOW_HTTP_URL`。reranking 模型由 FTS5 + 向量混合排序替代。DSL 中的密钥字段一律丢弃、不保存。文件上限 1 MB，非法 YAML 或非 Dify DSL 会明确报错。示例 DSL 在 `fixtures/dify/`，含重工 RAG 客服、含不支持节点和非法文件三份。
+
+导入后建议顺序：上传知识库文档 → 问答调试试跑原问题 → 导入评测题集跑批 → 通过后再发布交付。
+
 ## 连接模型
 
 默认 local 取第一条合格原文并加引用，只支持词面匹配和少量中英文术语映射。它会返回整段中文，英文答复、概括和多轮追问不能按此验收。环境变量修改后重启。

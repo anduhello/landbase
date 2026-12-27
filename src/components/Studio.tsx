@@ -139,7 +139,13 @@ export default function Studio({
         return;
       }
       const next =
-        b.op === "state" ? d : await post({ op: "state", app, kb: b.kb ?? kb });
+        b.op === "state"
+          ? d
+          : await post({
+              op: "state",
+              app: b.op === "importDify" ? d.app : app,
+              kb: b.op === "importDify" ? d.kb : (b.kb ?? kb),
+            });
       set(next);
       show(undefined);
       if (["save", "saveBase", "graph", "provider", "upload"].includes(b.op))
@@ -308,7 +314,9 @@ export default function Studio({
         <h2>工作台使用帮助</h2>
         <p>
           点击「导入示例」可创建独立的华工重机应用并运行 20
-          道评测题。点击「新建应用」可从调研表开始。
+          道评测题。点击「新建应用」可从调研表开始。已有 Dify 应用可点「导入
+          Dify DSL」，上传或粘贴导出的 DSL
+          文件，提示词与检索参数会映射进来，知识库文档需另行上传。
         </p>
         <p>
           点击进度节点进入对应页面。绿色表示已有记录，蓝色标出下一步。更改配置后请重新评测。发布后有新调用时，用量复盘节点会亮起。

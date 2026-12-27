@@ -1,0 +1,130 @@
+app:
+  description: 含代码、分支、工具与 HTTP 节点的示例
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: workflow
+  name: 询盘分流示例
+kind: app
+version: 0.6.0
+workflow:
+  conversation_variables: []
+  environment_variables:
+  - description: 示例密钥，导入时应被丢弃
+    id: 00000000-0000-4000-8000-000000000021
+    name: DEMO_API_KEY
+    selector:
+    - env
+    - DEMO_API_KEY
+    value: demo-secret-value
+    value_type: secret
+  features:
+    file_upload:
+      enabled: false
+  graph:
+    edges: []
+    nodes:
+    - data:
+        title: 开始
+        type: start
+        variables:
+        - label: 询盘内容
+          required: true
+          type: paragraph
+          variable: inquiry
+      id: '1740000000101'
+      position: {x: 80, y: 282}
+      type: custom
+    - data:
+        code: |
+          def main(inquiry: str) -> dict:
+              return {"model": inquiry[:20]}
+        code_language: python3
+        outputs:
+          model:
+            children: null
+            type: string
+        title: 提取型号
+        type: code
+        variables:
+        - value_selector: ['1740000000101', inquiry]
+          variable: inquiry
+      id: '1740000000102'
+      position: {x: 380, y: 282}
+      type: custom
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: contains
+            id: 00000000-0000-4000-8000-000000000022
+            value: HJ-600
+            variable_selector: ['1740000000102', model]
+          id: 'true'
+          logical_operator: and
+        title: 是否 HJ-600
+        type: if-else
+      id: '1740000000103'
+      position: {x: 680, y: 282}
+      type: custom
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data: []
+          type: none
+        headers: ''
+        method: get
+        params: ''
+        title: 查询库存
+        type: http-request
+        url: https://example.invalid/stock
+      id: '1740000000104'
+      position: {x: 980, y: 180}
+      type: custom
+    - data:
+        provider_id: langgenius/tavily/tavily
+        provider_name: langgenius/tavily/tavily
+        provider_type: builtin
+        title: 联网搜索
+        tool_label: Tavily Search
+        tool_name: tavily_search
+        tool_parameters:
+          query:
+            type: mixed
+            value: '{{#1740000000101.inquiry#}}'
+        type: tool
+      id: '1740000000105'
+      position: {x: 980, y: 380}
+      type: custom
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: deepseek-chat
+          provider: langgenius/deepseek/deepseek
+        prompt_template:
+        - role: system
+          text: 你是询盘助手，根据询盘内容回复。询盘：{{#1740000000101.inquiry#}}
+        title: LLM
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      id: '1740000000106'
+      position: {x: 1280, y: 282}
+      type: custom
+    - data:
+        outputs:
+        - value_selector: ['1740000000106', text]
+          variable: answer
+        title: 结束
+        type: end
+      id: '1740000000107'
+      position: {x: 1580, y: 282}
+      type: custom
+    viewport: {x: 0, y: 0, zoom: 0.7}

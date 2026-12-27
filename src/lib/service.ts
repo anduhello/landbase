@@ -12,6 +12,7 @@ import { summarize } from "./eval";
 import { order, execute } from "./workflow/engine";
 import { parseSet, evaluate } from "./eval";
 import { allowed, seal } from "./llm/adapter";
+import { parseDifyDsl } from "./dify";
 const fixture = (name: string) =>
   readFileSync("fixtures/" + name + ".md", "utf8");
 const defaultPrompt = () =>
@@ -283,6 +284,77 @@ from knowledge_bases k where k.user_id=?`,
       ),
     };
   }
+  if (op === "importDify") {
+    const imported = parseDifyDsl(b.dsl);
+    check(!kb || owned(uid, kb), "所选知识库不存在");
+    const provider = imported.model.name
+      ? one(
+          "select id from model_providers where user_id=? and models=?",
+          uid,
+          imported.model.name,
+        )
+      : null;
+    const key = kb || nanoid();
+    const application = nanoid();
+    tx(() => {
+      if (!kb)
+        run(
+          "insert into knowledge_bases(id,user_id,name) values(?,?,?)",
+          key,
+          uid,
+          (imported.name + "资料（待上传）").slice(0, 100),
+        );
+      run(
+        "insert into apps(id,user_id,kb_id,name,prompt_template,model_id,brief,survey,policies) values(?,?,?,?,?,?,?,?,?)",
+        application,
+        uid,
+        key,
+        imported.name,
+        imported.prompt,
+        provider?.id || "local",
+        imported.description,
+        j({
+          source: "dify-dsl",
+          mode: imported.mode,
+          version: imported.version,
+          icon: imported.icon,
+          difyModel: imported.model,
+          datasetCount: imported.datasetCount,
+          openingStatement: imported.openingStatement,
+          suggestedQuestions: imported.suggestedQuestions,
+          startVariables: imported.startVariables,
+        }),
+        j({
+          grounded: true,
+          cite: true,
+          transfer: true,
+          retrieval: imported.retrieval,
+          modelParams: imported.modelParams,
+          answerPrefix: imported.answerPrefix,
+          answerSuffix: imported.answerSuffix,
+        }),
+      );
+      run(
+        "insert into workflows values(?,?,?,?)",
+        nanoid(),
+        application,
+        j(imported.graph),
+        1,
+      );
+    });
+    const report = imported.report;
+    if (kb)
+      report.nextSteps[0] =
+        "已绑定所选知识库，请确认其中文档与原 Dify 知识库一致，分块可检索后再试跑";
+    if (provider) {
+      report.mapped.push(
+        `已自动匹配现有模型服务 ${imported.model.name}，问答设置中可直接使用`,
+      );
+      report.nextSteps[1] =
+        "模型已匹配现有服务，如需更换到问答设置调整主模型与降级模型";
+    }
+    return { app: application, kb: key, report };
+  }
   if (["base", "saveBase", "create", "provider", "set"].includes(op))
     check(name.trim() && name.length <= 100, "请填写名称");
   if (op === "base") return { kb: base(uid, name) };
@@ -448,7 +520,12 @@ from knowledge_bases k where k.user_id=?`,
       b.prompt,
       b.model,
       b.fallback || null,
-      j({ grounded: !!b.grounded, cite: !!b.cite, transfer: !!b.transfer }),
+      j({
+        ...(a.policies ? JSON.parse(a.policies) : {}),
+        grounded: !!b.grounded,
+        cite: !!b.cite,
+        transfer: !!b.transfer,
+      }),
       app,
     );
   } else if (op === "graph") {

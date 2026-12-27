@@ -65,9 +65,15 @@ export async function execute(
     active = new Set<string>(),
     start = Date.now(),
     graph = app.graph;
+  const policies = app.policies ? JSON.parse(app.policies) : {};
+  const topK = Math.min(
+    10,
+    Math.max(1, Math.round(policies.retrieval?.topK) || 3),
+  );
   let hits: Row[] = [],
     answer = "",
     handoff = false,
+    sawRetrieval = false,
     status = "failed",
     input = 0,
     output = 0,
@@ -90,10 +96,19 @@ export async function execute(
         };
       trace.push(step);
       try {
-        if (kind === "知识检索")
-          hits = (await retrieve(app.kb_id, q, app.frozen))
+        if (kind === "知识检索") {
+          sawRetrieval = true;
+          const threshold = policies.retrieval?.scoreThreshold;
+          hits = (await retrieve(app.kb_id, q, app.frozen, Math.max(5, topK)))
             .filter((h) => h.eligible)
-            .slice(0, 3);
+            .filter(
+              (h) =>
+                !threshold ||
+                !process.env.EMBED_API_KEY ||
+                h.vector >= threshold,
+            )
+            .slice(0, topK);
+        }
         if (kind === "HTTP") {
           const url = process.env.WORKFLOW_HTTP_URL;
           check(url, "管理员未设置 WORKFLOW_HTTP_URL");
@@ -107,20 +122,28 @@ export async function execute(
           check(res.ok, "HTTP 节点失败");
           http = (await res.text()).slice(0, 2000);
         }
-        if (kind === "人工转接" || (kind === "LLM" && !hits.length)) {
+        if (
+          kind === "人工转接" ||
+          (kind === "LLM" && sawRetrieval && !hits.length)
+        ) {
           handoff = true;
           answer = transfer;
           send(answer);
         } else if (kind === "LLM") {
+          if (policies.answerPrefix) send(policies.answerPrefix);
           const result = await generate(
             app,
             q + (http ? "\n补充信息：" + http : ""),
             hits,
             send,
           );
+          if (policies.answerSuffix) send(policies.answerSuffix);
           step.tokens = result.input + result.output;
           step.model = result.model;
-          answer = result.answer;
+          answer =
+            (policies.answerPrefix || "") +
+            result.answer +
+            (policies.answerSuffix || "");
           model = result.model;
           input += result.input;
           output += result.output;
