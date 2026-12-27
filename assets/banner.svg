@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="380" viewBox="0 0 1280 380" role="img" aria-label="Landbase AI 应用交付台">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0A0F1E"/><stop offset=".55" stop-color="#0D1830"/><stop offset="1" stop-color="#0A2422"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2DD4BF"/><stop offset="1" stop-color="#38BDF8"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".82" cy=".18" r=".55">
+      <stop offset="0" stop-color="#2DD4BF" stop-opacity=".28"/><stop offset="1" stop-color="#2DD4BF" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M44 0H0V44" fill="none" stroke="#FFFFFF" stroke-opacity=".045"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="380" fill="url(#bg)"/>
+  <rect width="1280" height="380" fill="url(#grid)"/>
+  <rect width="1280" height="380" fill="url(#glow)"/>
+  <!-- decorative workflow nodes, right side -->
+  <g stroke="#2DD4BF" stroke-opacity=".45" fill="none" stroke-width="1.6">
+    <path d="M880 300 L960 210 L1052 238 L1130 140"/>
+    <path d="M960 210 L1024 118" stroke-dasharray="5 6"/>
+  </g>
+  <g>
+    <circle cx="880" cy="300" r="7" fill="#0D1830" stroke="#2DD4BF" stroke-width="2.4"/>
+    <circle cx="960" cy="210" r="9" fill="#2DD4BF"/>
+    <circle cx="1052" cy="238" r="7" fill="#0D1830" stroke="#38BDF8" stroke-width="2.4"/>
+    <circle cx="1130" cy="140" r="10" fill="#FBBF24"/>
+    <circle cx="1024" cy="118" r="6" fill="#0D1830" stroke="#94A3B8" stroke-width="2"/>
+  </g>
+  <g font-family="'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif">
+    <!-- logo mark -->
+    <g transform="translate(72,64)">
+      <rect width="58" height="58" rx="15" fill="url(#accent)"/>
+      <path d="M17 14v30h25" fill="none" stroke="#06231F" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="40" cy="18" r="5" fill="#06231F"/>
+    </g>
+    <text x="150" y="92" font-size="21" letter-spacing="4" fill="#2DD4BF" font-weight="600">AI APPLICATION DELIVERY</text>
+    <text x="150" y="122" font-size="16" fill="#94A3B8">v0.3.0 · 单机工作台 · MIT</text>
+
+    <text x="72" y="212" font-size="64" font-weight="800" fill="#F1F5F9">Landbase <tspan fill="url(#accent)">AI 应用交付台</tspan></text>
+    <text x="74" y="262" font-size="25" fill="#CBD5E1">Dify 验证，Landbase 交付——把 AI 应用从演示做到可验收。</text>
+
+    <g font-size="16.5" fill="#E2E8F0">
+      <g transform="translate(72,292)"><rect width="168" height="38" rx="19" fill="#FFFFFF" fill-opacity=".07" stroke="#2DD4BF" stroke-opacity=".5"/><text x="84" y="25" text-anchor="middle">知识库 · RAG</text></g>
+      <g transform="translate(256,292)"><rect width="168" height="38" rx="19" fill="#FFFFFF" fill-opacity=".07" stroke="#38BDF8" stroke-opacity=".5"/><text x="84" y="25" text-anchor="middle">评测 · 逐题证据</text></g>
+      <g transform="translate(440,292)"><rect width="168" height="38" rx="19" fill="#FFFFFF" fill-opacity=".07" stroke="#FBBF24" stroke-opacity=".55"/><text x="84" y="25" text-anchor="middle">发布 · 留资 · 报告</text></g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-label="Landbase 交付流程动画演示">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0A0F1E"/><stop offset="1" stop-color="#0C1B2E"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2DD4BF"/><stop offset="1" stop-color="#38BDF8"/>
+    </linearGradient>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M44 0H0V44" fill="none" stroke="#FFFFFF" stroke-opacity=".04"/>
+    </pattern>
+  </defs>
+  <style>
+    text{font-family:'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif}
+    .step{opacity:.38;animation:lit 12s infinite}
+    .s1{animation-delay:0s}.s2{animation-delay:2s}.s3{animation-delay:4s}.s4{animation-delay:6s}.s5{animation-delay:8s}
+    @keyframes lit{0%,4%{opacity:.38}10%,82%{opacity:1}92%,100%{opacity:.38}}
+    .bar{transform-origin:96px 0;animation:grow 12s infinite}
+    @keyframes grow{0%{transform:scaleX(0)}70%,88%{transform:scaleX(1)}96%,100%{transform:scaleX(0)}}
+    .msg{opacity:0;animation:pop 12s infinite}
+    .m1{animation-delay:.6s}.m2{animation-delay:3.2s}.m3{animation-delay:6.4s}.m4{animation-delay:9s}
+    @keyframes pop{0%{opacity:0;transform:translateY(14px)}6%,86%{opacity:1;transform:translateY(0)}94%,100%{opacity:0}}
+    .dot{animation:blink 1.2s infinite}
+    .d2{animation-delay:.2s}.d3{animation-delay:.4s}
+    @keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
+    .pulse{animation:pulse 2.4s infinite}
+    @keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+  </style>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <rect width="1280" height="720" fill="url(#grid)"/>
+
+  <text x="72" y="84" font-size="20" letter-spacing="4" fill="#2DD4BF" font-weight="600">HOW IT WORKS</text>
+  <text x="72" y="132" font-size="42" font-weight="800" fill="#F1F5F9">从验证到交付，一条链走完</text>
+  <text x="72" y="170" font-size="20" fill="#94A3B8">示例：重工设备外贸询盘 RAG 客服（企业与产品均为虚构）</text>
+
+  <!-- pipeline -->
+  <g font-size="21">
+    <g class="step s1"><rect x="72" y="216" width="520" height="72" rx="16" fill="#111C33" stroke="#2DD4BF" stroke-opacity=".55"/>
+      <circle cx="116" cy="252" r="19" fill="#2DD4BF"/><text x="116" y="260" text-anchor="middle" font-weight="700" fill="#06231F">1</text>
+      <text x="152" y="246" fill="#F1F5F9" font-weight="700">需求调研</text>
+      <text x="152" y="274" font-size="17" fill="#94A3B8">业务范围、题集与验收口径先定清</text></g>
+    <g class="step s2"><rect x="72" y="306" width="520" height="72" rx="16" fill="#111C33" stroke="#38BDF8" stroke-opacity=".55"/>
+      <circle cx="116" cy="342" r="19" fill="#38BDF8"/><text x="116" y="350" text-anchor="middle" font-weight="700" fill="#082F49">2</text>
+      <text x="152" y="336" fill="#F1F5F9" font-weight="700">知识入库</text>
+      <text x="152" y="364" font-size="17" fill="#94A3B8">分块可查可禁用，型号过滤防串扰</text></g>
+    <g class="step s3"><rect x="72" y="396" width="520" height="72" rx="16" fill="#111C33" stroke="#2DD4BF" stroke-opacity=".55"/>
+      <circle cx="116" cy="432" r="19" fill="#2DD4BF"/><text x="116" y="440" text-anchor="middle" font-weight="700" fill="#06231F">3</text>
+      <text x="152" y="426" fill="#F1F5F9" font-weight="700">问答调试</text>
+      <text x="152" y="454" font-size="17" fill="#94A3B8">带引用作答，资料外问题转人工</text></g>
+    <g class="step s4"><rect x="72" y="486" width="520" height="72" rx="16" fill="#111C33" stroke="#FBBF24" stroke-opacity=".6"/>
+      <circle cx="116" cy="522" r="19" fill="#FBBF24"/><text x="116" y="530" text-anchor="middle" font-weight="700" fill="#451A03">4</text>
+      <text x="152" y="516" fill="#F1F5F9" font-weight="700">评测跑批</text>
+      <text x="152" y="544" font-size="17" fill="#94A3B8">逐题证据：要点、来源、轨迹可追查</text></g>
+    <g class="step s5"><rect x="72" y="576" width="520" height="72" rx="16" fill="#111C33" stroke="#38BDF8" stroke-opacity=".55"/>
+      <circle cx="116" cy="612" r="19" fill="#38BDF8"/><text x="116" y="620" text-anchor="middle" font-weight="700" fill="#082F49">5</text>
+      <text x="152" y="606" fill="#F1F5F9" font-weight="700">发布交付</text>
+      <text x="152" y="634" font-size="17" fill="#94A3B8">分享链接、询盘留资、交付报告</text></g>
+  </g>
+  <rect x="96" y="664" width="472" height="6" rx="3" fill="#1E293B"/>
+  <rect class="bar" x="96" y="664" width="472" height="6" rx="3" fill="url(#accent)"/>
+
+  <!-- chat mock -->
+  <g>
+    <rect x="656" y="216" width="552" height="432" rx="22" fill="#0F1930" stroke="#FFFFFF" stroke-opacity=".12"/>
+    <circle cx="696" cy="254" r="7" fill="#F87171"/><circle cx="722" cy="254" r="7" fill="#FBBF24"/><circle cx="748" cy="254" r="7" fill="#34D399"/>
+    <text x="776" y="262" font-size="18" fill="#CBD5E1" font-weight="600">问答调试 · 华工重机（示例）</text>
+    <line x1="656" y1="284" x2="1208" y2="284" stroke="#FFFFFF" stroke-opacity=".08"/>
+
+    <g class="msg m1">
+      <rect x="848" y="308" width="316" height="54" rx="16" fill="url(#accent)"/>
+      <text x="1136" y="342" text-anchor="end" font-size="20" fill="#06231F" font-weight="600">HJ-600 处理能力多少？</text>
+    </g>
+    <g class="msg m2">
+      <rect x="692" y="382" width="428" height="104" rx="16" fill="#16233F" stroke="#FFFFFF" stroke-opacity=".1"/>
+      <text x="720" y="420" font-size="20" fill="#F1F5F9">HJ-600 处理能力为 90–180 吨/小时。</text>
+      <rect x="720" y="438" width="252" height="30" rx="15" fill="#2DD4BF" fill-opacity=".14" stroke="#2DD4BF" stroke-opacity=".5"/>
+      <text x="736" y="459" font-size="16" fill="#5EEAD4">引用 [1] 产品手册 · HJ-600</text>
+    </g>
+    <g class="msg m3">
+      <rect x="916" y="506" width="248" height="54" rx="16" fill="url(#accent)"/>
+      <text x="1136" y="540" text-anchor="end" font-size="20" fill="#06231F" font-weight="600">你们董事长是谁？</text>
+    </g>
+    <g class="msg m4">
+      <rect x="692" y="580" width="372" height="48" rx="16" fill="#2A2110" stroke="#FBBF24" stroke-opacity=".55"/>
+      <circle class="pulse" cx="724" cy="604" r="6" fill="#FBBF24"/>
+      <text x="744" y="611" font-size="19" fill="#FDE68A">资料外问题 · 已转人工</text>
+      <circle class="dot" cx="1096" cy="604" r="5" fill="#94A3B8"/>
+      <circle class="dot d2" cx="1116" cy="604" r="5" fill="#94A3B8"/>
+      <circle class="dot d3" cx="1136" cy="604" r="5" fill="#94A3B8"/>
+    </g>
+  </g>
+</svg>

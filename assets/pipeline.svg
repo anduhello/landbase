@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="520" viewBox="0 0 1280 520" role="img" aria-label="Dify 验证到 Landbase 交付链路">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0A0F1E"/><stop offset="1" stop-color="#0A2422"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2DD4BF"/><stop offset="1" stop-color="#38BDF8"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#2DD4BF"/>
+    </marker>
+  </defs>
+  <style>
+    text{font-family:'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif}
+    .flow{stroke-dasharray:7 7;animation:dash 1.6s linear infinite}
+    @keyframes dash{to{stroke-dashoffset:-28}}
+  </style>
+  <rect width="1280" height="520" fill="url(#bg)"/>
+  <text x="72" y="78" font-size="20" letter-spacing="4" fill="#2DD4BF" font-weight="600">WHY LANDBASE</text>
+  <text x="72" y="124" font-size="40" font-weight="800" fill="#F1F5F9">验证工具解决「能不能做」，交付台解决「敢不敢交」</text>
+
+  <!-- three stages -->
+  <g>
+    <rect x="72" y="176" width="320" height="196" rx="20" fill="#111C33" stroke="#FFFFFF" stroke-opacity=".1"/>
+    <text x="104" y="226" font-size="19" fill="#94A3B8" font-weight="600">STEP 1 · 快速验证</text>
+    <text x="104" y="268" font-size="32" font-weight="800" fill="#F1F5F9">Dify 搭原型</text>
+    <text x="104" y="308" font-size="18" fill="#94A3B8">重工设备 RAG 客服先跑通，</text>
+    <text x="104" y="336" font-size="18" fill="#94A3B8">确认需求与资料是否成立。</text>
+  </g>
+  <path class="flow" d="M404 274 H452" stroke="#2DD4BF" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <g>
+    <rect x="464" y="176" width="320" height="196" rx="20" fill="#111C33" stroke="#FBBF24" stroke-opacity=".5"/>
+    <text x="496" y="226" font-size="19" fill="#FBBF24" font-weight="600">STEP 2 · 迁移（PR #1）</text>
+    <text x="496" y="268" font-size="32" font-weight="800" fill="#F1F5F9">导入 DSL</text>
+    <text x="496" y="308" font-size="18" fill="#94A3B8">提示词、检索与模型参数映射，</text>
+    <text x="496" y="336" font-size="18" fill="#94A3B8">未迁移项逐个列明，不装懂。</text>
+  </g>
+  <path class="flow" d="M796 274 H844" stroke="#2DD4BF" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <g>
+    <rect x="856" y="176" width="352" height="196" rx="20" fill="#0E2A26" stroke="#2DD4BF" stroke-opacity=".6"/>
+    <text x="888" y="226" font-size="19" fill="#2DD4BF" font-weight="600">STEP 3 · 正式交付</text>
+    <text x="888" y="268" font-size="32" font-weight="800" fill="#F1F5F9">Landbase 验收</text>
+    <text x="888" y="308" font-size="18" fill="#A7F3D0">评测跑批 → 发布 → 留资 →</text>
+    <text x="888" y="336" font-size="18" fill="#A7F3D0">交付报告，客户照单核对。</text>
+  </g>
+
+  <!-- pain points -->
+  <g font-size="18">
+    <rect x="72" y="412" width="368" height="64" rx="16" fill="#FFFFFF" fill-opacity=".05" stroke="#FFFFFF" stroke-opacity=".08"/>
+    <text x="256" y="451" text-anchor="middle" fill="#E2E8F0">痛点：型号串扰 → <tspan fill="#5EEAD4" font-weight="700">型号过滤</tspan></text>
+    <rect x="456" y="412" width="368" height="64" rx="16" fill="#FFFFFF" fill-opacity=".05" stroke="#FFFFFF" stroke-opacity=".08"/>
+    <text x="640" y="451" text-anchor="middle" fill="#E2E8F0">痛点：引用溯源 → <tspan fill="#5EEAD4" font-weight="700">逐题证据</tspan></text>
+    <rect x="840" y="412" width="368" height="64" rx="16" fill="#FFFFFF" fill-opacity=".05" stroke="#FFFFFF" stroke-opacity=".08"/>
+    <text x="1024" y="451" text-anchor="middle" fill="#E2E8F0">痛点：验收无标准 → <tspan fill="#5EEAD4" font-weight="700">评测报告</tspan></text>
+  </g>
+</svg>
