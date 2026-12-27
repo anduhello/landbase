@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-label="Landbase 功能卡片">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0A0F1E"/><stop offset="1" stop-color="#0C1B2E"/>
+    </linearGradient>
+  </defs>
+  <style>text{font-family:'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif}</style>
+  <rect width="1280" height="640" fill="url(#bg)"/>
+  <text x="72" y="78" font-size="20" letter-spacing="4" fill="#2DD4BF" font-weight="600">FEATURES</text>
+  <text x="72" y="124" font-size="40" font-weight="800" fill="#F1F5F9">为实施交付而做，不是又一个聊天框</text>
+
+  <!-- card template: x = 72 / 456 / 840, w=368 ; y = 164 / 396, h=208 -->
+  <g>
+    <rect x="72" y="164" width="368" height="208" rx="20" fill="#111C33" stroke="#FFFFFF" stroke-opacity=".09"/>
+    <rect x="104" y="196" width="52" height="52" rx="14" fill="#2DD4BF" fill-opacity=".15"/>
+    <path d="M118 234v-24h10v24M132 234v-30h10v30" stroke="#2DD4BF" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <text x="104" y="292" font-size="25" font-weight="700" fill="#F1F5F9">知识库与检索</text>
+    <text x="104" y="328" font-size="18" fill="#94A3B8">分块可展开核对、可禁用重跑；</text>
+    <text x="104" y="354" font-size="18" fill="#94A3B8">型号不符自动过滤，防参数串扰。</text>
+  </g>
+  <g>
+    <rect x="456" y="164" width="368" height="208" rx="20" fill="#111C33" stroke="#FFFFFF" stroke-opacity=".09"/>
+    <rect x="488" y="196" width="52" height="52" rx="14" fill="#38BDF8" fill-opacity=".15"/>
+    <circle cx="506" cy="214" r="6" fill="none" stroke="#38BDF8" stroke-width="4"/>
+    <circle cx="522" cy="232" r="6" fill="#38BDF8"/>
+    <path d="M510 219l8 8" stroke="#38BDF8" stroke-width="4" stroke-linecap="round"/>
+    <text x="488" y="292" font-size="25" font-weight="700" fill="#F1F5F9">可视化工作流</text>
+    <text x="488" y="328" font-size="18" fill="#94A3B8">画布拖拽节点，命中 / 未命中</text>
+    <text x="488" y="354" font-size="18" fill="#94A3B8">双分支，执行轨迹逐步可查。</text>
+  </g>
+  <g>
+    <rect x="840" y="164" width="368" height="208" rx="20" fill="#111C33" stroke="#FFFFFF" stroke-opacity=".09"/>
+    <rect x="872" y="196" width="52" height="52" rx="14" fill="#FBBF24" fill-opacity=".15"/>
+    <path d="M886 224l8 8 16-18" stroke="#FBBF24" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="872" y="292" font-size="25" font-weight="700" fill="#F1F5F9">评测与逐题证据</text>
+    <text x="872" y="328" font-size="18" fill="#94A3B8">题集跑批、要点判定、失败题</text>
+    <text x="872" y="354" font-size="18" fill="#94A3B8">追查来源与轨迹，验收有标准。</text>
+  </g>
+  <g>
+    <rect x="72" y="396" width="368" height="208" rx="20" fill="#111C33" stroke="#FFFFFF" stroke-opacity=".09"/>
+    <rect x="104" y="428" width="52" height="52" rx="14" fill="#38BDF8" fill-opacity=".15"/>
+    <path d="M118 466l10-22 10 22M121 458h14" stroke="#38BDF8" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="104" y="524" font-size="25" font-weight="700" fill="#F1F5F9">发布与留资</text>
+    <text x="104" y="560" font-size="18" fill="#94A3B8">版本快照分享链接，可撤销；</text>
+    <text x="104" y="586" font-size="18" fill="#94A3B8">转人工后询盘留资，历史保留。</text>
+  </g>
+  <g>
+    <rect x="456" y="396" width="368" height="208" rx="20" fill="#111C33" stroke="#FFFFFF" stroke-opacity=".09"/>
+    <rect x="488" y="428" width="52" height="52" rx="14" fill="#2DD4BF" fill-opacity=".15"/>
+    <rect x="502" y="444" width="24" height="18" rx="4" fill="none" stroke="#2DD4BF" stroke-width="4"/>
+    <path d="M508 444v-5a6 6 0 0 1 12 0v5" stroke="#2DD4BF" stroke-width="4" fill="none"/>
+    <text x="488" y="524" font-size="25" font-weight="700" fill="#F1F5F9">模型接入与成本</text>
+    <text x="488" y="560" font-size="18" fill="#94A3B8">主备模型、密钥服务端加密保存，</text>
+    <text x="488" y="586" font-size="18" fill="#94A3B8">调用逐笔落账，费用可估算。</text>
+  </g>
+  <g>
+    <rect x="840" y="396" width="368" height="208" rx="20" fill="#111C33" stroke="#FBBF24" stroke-opacity=".45"/>
+    <rect x="872" y="428" width="52" height="52" rx="14" fill="#FBBF24" fill-opacity=".15"/>
+    <path d="M898 440v20M888 452l10 10 10-10M886 470h24" stroke="#FBBF24" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="872" y="524" font-size="25" font-weight="700" fill="#F1F5F9">Dify DSL 导入</text>
+    <text x="1046" y="524" font-size="16" fill="#FBBF24" font-weight="600">PR #1 待合并</text>
+    <text x="872" y="560" font-size="18" fill="#94A3B8">验证完的应用直接迁入交付，</text>
+    <text x="872" y="586" font-size="18" fill="#94A3B8">未迁移节点逐项报告，不静默丢弃。</text>
+  </g>
+</svg>
