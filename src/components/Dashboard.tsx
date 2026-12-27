@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import {
   BookOpen,
   Box,
@@ -48,6 +48,169 @@ export type State = {
   };
 };
 type Go = (page: number, app?: string, kb?: string) => void;
+type Act = (data: Record<string, unknown>) => Promise<any>;
+type Report = {
+  mapped: string[];
+  unsupported: { title: string; type: string; reason: string }[];
+  notes: string[];
+  nextSteps: string[];
+};
+
+function ImportDify({
+  s,
+  go,
+  busy,
+  act,
+}: {
+  s: State;
+  go: Go;
+  busy: boolean;
+  act: Act;
+}) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const reportDialog = useRef<HTMLDialogElement>(null);
+  const fileInput = useRef<HTMLInputElement>(null);
+  const [dsl, setDsl] = useState("");
+  const [kb, setKb] = useState("");
+  const [fileName, setFileName] = useState("");
+  const [error, setError] = useState("");
+  const [result, setResult] = useState<{
+    app: string;
+    kb: string;
+    report: Report;
+  }>();
+  const list = (title: string, items: string[]) =>
+    items.length > 0 && (
+      <>
+        <h3>{title}</h3>
+        <ul>
+          {items.map((item, i) => (
+            <li key={i}>{item}</li>
+          ))}
+        </ul>
+      </>
+    );
+  return (
+    <>
+      <button disabled={busy} onClick={() => dialog.current?.showModal()}>
+        <Upload />
+        导入 Dify DSL
+      </button>
+      <dialog className="guide wide" ref={dialog}>
+        <h2>导入 Dify DSL</h2>
+        <p>
+          在 Dify 应用菜单中导出 DSL（.yml / .yaml），上传文件或粘贴内容。
+          提示词、知识检索参数和模型参数会映射为 Landbase 应用；DSL
+          不含知识库文档，导入后需上传文档或绑定已有知识库。
+          不支持的节点会在导入报告中逐个列明。
+        </p>
+        {error && <p role="alert">{error}</p>}
+        <div className="stack">
+          <div>
+            <button type="button" onClick={() => fileInput.current?.click()}>
+              <Upload />
+              {fileName || "选择 DSL 文件"}
+            </button>
+            <input
+              ref={fileInput}
+              hidden
+              type="file"
+              accept=".yml,.yaml"
+              aria-label="选择 DSL 文件"
+              onChange={async (e) => {
+                const f = e.target.files?.[0];
+                e.target.value = "";
+                if (!f) return;
+                if (f.size > 1_000_000) {
+                  setError("DSL 文件超过 1 MB，已拒绝导入");
+                  return;
+                }
+                setError("");
+                setFileName(f.name);
+                setDsl(await f.text());
+              }}
+            />
+          </div>
+          <label>
+            或粘贴 DSL 内容
+            <textarea
+              value={dsl}
+              onChange={(e) => setDsl(e.target.value)}
+              placeholder={"app:\n  mode: advanced-chat\n  name: 我的应用\n..."}
+            />
+          </label>
+          <label>
+            绑定知识库
+            <select value={kb} onChange={(e) => setKb(e.target.value)}>
+              <option value="">自动创建占位知识库（导入后上传文档）</option>
+              {s.bases.map((b) => (
+                <option key={b.id} value={b.id}>
+                  {b.name}（文档 {b.documents}）
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+        <form method="dialog">
+          <button
+            type="button"
+            className="blue"
+            disabled={busy || !dsl.trim()}
+            onClick={async () => {
+              const d = await act({ op: "importDify", dsl, kb });
+              if (d?.report) {
+                setResult(d);
+                dialog.current?.close();
+                reportDialog.current?.showModal();
+              }
+            }}
+          >
+            {busy ? "导入中…" : "解析并导入"}
+          </button>
+          <button>取消</button>
+        </form>
+      </dialog>
+      <dialog className="guide wide" ref={reportDialog}>
+        <h2>Dify DSL 导入报告</h2>
+        {result && (
+          <>
+            {list("已映射", result.report.mapped)}
+            {result.report.unsupported.length > 0 && (
+              <>
+                <h3>未迁移节点</h3>
+                <ul>
+                  {result.report.unsupported.map((x, i) => (
+                    <li key={i}>
+                      {x.title}（{x.type}）：{x.reason}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+            {list("降级与提示", result.report.notes)}
+            {list("下一步", result.report.nextSteps)}
+          </>
+        )}
+        <form method="dialog">
+          <button
+            type="button"
+            className="blue"
+            onClick={() => result && go(2, result.app, result.kb)}
+          >
+            去知识库上传文档
+          </button>
+          <button
+            type="button"
+            onClick={() => result && go(3, result.app, result.kb)}
+          >
+            去问答调试
+          </button>
+          <button>关闭</button>
+        </form>
+      </dialog>
+    </>
+  );
+}
 const rate = (m: Metrics) => +((100 * m.correct) / m.total).toFixed(1);
 function Trend({ runs }: { runs: Run[] }) {
   const values = runs.map((r) => rate(r.metrics));
@@ -226,7 +389,22 @@ function AppRow({
       </button>
       <dialog className="guide" ref={menu}>
         <h2>{x.name}</h2>
-        {survey && (
+        {survey && survey.source === "dify-dsl" && (
+          <details>
+            <summary>查看 Dify 导入信息</summary>
+            <p>
+              来源　Dify DSL（{survey.mode}，版本 {survey.version}）
+            </p>
+            <p>
+              原模型　{survey.difyModel?.provider} / {survey.difyModel?.name}
+            </p>
+            <p>原知识库引用　{survey.datasetCount} 个（文档需另行上传）</p>
+            {survey.openingStatement && (
+              <p>开场白　{survey.openingStatement}</p>
+            )}
+          </details>
+        )}
+        {survey && survey.source !== "dify-dsl" && (
           <details>
             <summary>查看需求记录</summary>
             {[
@@ -263,7 +441,7 @@ export default function Dashboard({
   s: State;
   go: Go;
   busy: boolean;
-  act: (data: { op: string }) => void;
+  act: Act;
 }) {
   const current = s.list.find((x) => x.id === s.a?.id);
   const p = s.progress;
@@ -304,6 +482,7 @@ export default function Dashboard({
           <Upload />
           {busy ? "导入中…" : "导入示例"}
         </button>
+        <ImportDify s={s} go={go} busy={busy} act={act} />
         <button className="blue" onClick={() => go(1)}>
           <Plus />
           新建应用

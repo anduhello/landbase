@@ -43,6 +43,7 @@ export async function stream(
   model: string,
   prompt: string,
   send: (s: string) => void,
+  params: Record<string, number> = {},
 ) {
   const r = await fetch(base + "/chat/completions", {
     method: "POST",
@@ -57,7 +58,11 @@ export async function stream(
       messages: [{ role: "user", content: prompt }],
       stream: true,
       stream_options: { include_usage: true },
-      max_tokens: 800,
+      max_tokens: Math.min(8000, Math.max(1, params.max_tokens || 800)),
+      ...(params.temperature !== undefined
+        ? { temperature: params.temperature }
+        : {}),
+      ...(params.top_p !== undefined ? { top_p: params.top_p } : {}),
     }),
   });
   check(r.ok && r.body, "模型服务返回 " + r.status);
@@ -127,6 +132,10 @@ export async function generate(
       sent = false;
     try {
       if (id === "local") {
+        check(
+          hits.length,
+          "本地摘录模式需要知识库资料，请先上传文档或配置模型",
+        );
         const answer =
           hits[0].content.replace(/^.*?｜/, "").replace(/^#+\s*/, "") + " [1]";
         send(answer);
@@ -148,10 +157,17 @@ export async function generate(
       model = p.models;
       const key = id === "env" ? process.env.LLM_API_KEY : open(p.api_key_enc);
       check(key, "未配置 LLM_API_KEY");
-      const result = await stream(p.base_url, key, model, prompt, (d) => {
-        sent = true;
-        send(d);
-      });
+      const result = await stream(
+        p.base_url,
+        key,
+        model,
+        prompt,
+        (d) => {
+          sent = true;
+          send(d);
+        },
+        rules.modelParams || {},
+      );
       input = result.input;
       output = result.output;
       cost =
