@@ -69,6 +69,7 @@ function ImportDify({
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const reportDialog = useRef<HTMLDialogElement>(null);
+  const fileInput = useRef<HTMLInputElement>(null);
   const [dsl, setDsl] = useState("");
   const [kb, setKb] = useState("");
   const [fileName, setFileName] = useState("");
@@ -105,12 +106,17 @@ function ImportDify({
         </p>
         {error && <p role="alert">{error}</p>}
         <div className="stack">
-          <label className="btn">
-            {fileName || "选择 DSL 文件"}
+          <div>
+            <button type="button" onClick={() => fileInput.current?.click()}>
+              <Upload />
+              {fileName || "选择 DSL 文件"}
+            </button>
             <input
+              ref={fileInput}
               hidden
               type="file"
               accept=".yml,.yaml"
+              aria-label="选择 DSL 文件"
               onChange={async (e) => {
                 const f = e.target.files?.[0];
                 e.target.value = "";
@@ -124,7 +130,7 @@ function ImportDify({
                 setDsl(await f.text());
               }}
             />
-          </label>
+          </div>
           <label>
             或粘贴 DSL 内容
             <textarea
